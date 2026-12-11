@@ -163,7 +163,7 @@ async def stream_generator(
             db.add(asst_msg)
 
             # Record usage and cost
-            cost_per_1k = 0.005 if "claude" in actual_model_used or "gpt-4o" in actual_model_used else 0.0005
+            cost_per_1k = 0.005 if "gpt-4o" in actual_model_used or "pro" in actual_model_used else 0.0005
             est_cost = ((prompt_tokens + completion_tokens) / 1000.0) * cost_per_1k
             usage_log = UsageLog(
                 id=uuid.uuid4(),

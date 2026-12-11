@@ -1,7 +1,6 @@
 import pytest
 from app.providers.providers import (
     OpenAIProvider,
-    AnthropicProvider,
     GeminiProvider,
     XAIProvider,
     PerplexityProvider,
@@ -25,21 +24,6 @@ async def test_openai_mock_provider():
         tokens.append(token)
     assert len(tokens) > 0
     assert "gpt-4o" in "".join(tokens)
-
-
-@pytest.mark.asyncio
-async def test_anthropic_mock_provider():
-    provider = AnthropicProvider(api_key="mock-key", model="claude-3-5-sonnet-20241022")
-    messages = [{"role": "user", "content": "Hello Claude"}]
-
-    text, usage = await provider.generate_chat(messages)
-    assert "claude-3-5-sonnet" in text
-    assert usage["total_tokens"] > 0
-
-    tokens = []
-    async for token in provider.stream_chat(messages):
-        tokens.append(token)
-    assert len(tokens) > 0
 
 
 @pytest.mark.asyncio
@@ -81,12 +65,9 @@ async def test_perplexity_mock_provider():
 async def test_router_model_selection_and_fallback():
     router = ModelRouter()
 
-    # Route based on model name across all 5 providers
+    # Route based on model name across all 4 providers
     openai_p = router.get_provider("gpt-4o")
     assert isinstance(openai_p, OpenAIProvider)
-
-    anthropic_p = router.get_provider("claude-3-5-sonnet")
-    assert isinstance(anthropic_p, AnthropicProvider)
 
     gemini_p = router.get_provider("gemini-2.0-flash")
     assert isinstance(gemini_p, GeminiProvider)
@@ -99,7 +80,7 @@ async def test_router_model_selection_and_fallback():
 
     # Fallback resolution
     fallback = router.get_fallback_provider(openai_p)
-    assert isinstance(fallback, AnthropicProvider)
+    assert isinstance(fallback, GeminiProvider)
 
     # Stream with fallback
     messages = [{"role": "user", "content": "Test prompt"}]

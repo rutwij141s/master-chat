@@ -56,7 +56,7 @@ export interface ModelCapabilities {
 export interface Model {
   id: string;
   name: string;
-  provider: "openai" | "anthropic" | "multi" | string;
+  provider: "openai" | "gemini" | "xai" | "perplexity" | "multi" | string;
   description: string;
   context_window: number;
   is_default: boolean;

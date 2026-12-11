@@ -35,8 +35,6 @@ services:
         value: /tmp/chroma
       - key: OPENAI_API_KEY
         sync: false
-      - key: ANTHROPIC_API_KEY
-        sync: false
       - key: GEMINI_API_KEY
         sync: false
       - key: XAI_API_KEY

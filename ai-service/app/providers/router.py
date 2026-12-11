@@ -5,7 +5,6 @@ from app.config import get_settings
 from app.providers.providers import (
     BaseLLMProvider,
     OpenAIProvider,
-    AnthropicProvider,
     GeminiProvider,
     XAIProvider,
     PerplexityProvider,
@@ -24,12 +23,7 @@ class ModelRouter:
         """Select appropriate provider based on model name or default config."""
         requested = (model_name or "").lower()
 
-        if "claude" in requested or "anthropic" in requested:
-            return AnthropicProvider(
-                api_key=self.settings.ANTHROPIC_API_KEY,
-                model=model_name or self.settings.ANTHROPIC_MODEL,
-            )
-        elif "gemini" in requested or "google" in requested:
+        if "gemini" in requested or "google" in requested:
             return GeminiProvider(
                 api_key=self.settings.GEMINI_API_KEY,
                 model=model_name or self.settings.GEMINI_MODEL,
@@ -51,27 +45,21 @@ class ModelRouter:
             )
 
         # Default fallback by configuration
-        if self.settings.DEFAULT_MODEL_PROVIDER.lower() == "anthropic":
-            return AnthropicProvider(
-                api_key=self.settings.ANTHROPIC_API_KEY,
-                model=self.settings.ANTHROPIC_MODEL,
+        default_prov = self.settings.DEFAULT_MODEL_PROVIDER.lower()
+        if default_prov == "gemini":
+            return GeminiProvider(
+                api_key=self.settings.GEMINI_API_KEY,
+                model=self.settings.GEMINI_MODEL,
             )
-        else:
-            return OpenAIProvider(
-                api_key=self.settings.OPENAI_API_KEY,
-                model=self.settings.OPENAI_MODEL,
-            )
+        return OpenAIProvider(
+            api_key=self.settings.OPENAI_API_KEY,
+            model=self.settings.OPENAI_MODEL,
+        )
 
     def get_fallback_provider(self, failed_provider: BaseLLMProvider) -> BaseLLMProvider:
         """Get the alternative provider when primary fails."""
         if isinstance(failed_provider, OpenAIProvider):
-            logger.info("Failing over from OpenAI to Anthropic fallback")
-            return AnthropicProvider(
-                api_key=self.settings.ANTHROPIC_API_KEY,
-                model=self.settings.ANTHROPIC_FALLBACK_MODEL,
-            )
-        elif isinstance(failed_provider, AnthropicProvider):
-            logger.info("Failing over from Anthropic to Gemini fallback")
+            logger.info("Failing over from OpenAI to Gemini fallback")
             return GeminiProvider(
                 api_key=self.settings.GEMINI_API_KEY,
                 model=self.settings.GEMINI_FALLBACK_MODEL,
@@ -168,7 +156,7 @@ class ModelRouter:
     ) -> AsyncIterator[Tuple[str, str]]:
         """
         Executes Multi-Model Debate Chat across all four AI models:
-        1. Queries GPT-4o, GPT-4o Mini, Claude 3.5 Sonnet, and Claude 3.5 Haiku concurrently.
+        1. Queries GPT-4o, GPT-4o Mini, Gemini 2.5 Flash Lite, and Grok 2 concurrently.
         2. Gathers their independent analyses and unique perspectives.
         3. Identifies common points, resolves conflicting viewpoints, and eliminates redundancy.
         4. Synthesizes a single, refined, consolidated final response streamed to the user.
@@ -188,16 +176,16 @@ class ModelRouter:
                 "specialty": "Pragmatic Implementation & Efficiency",
             },
             {
-                "id": "claude-3-5-sonnet-20241022",
-                "name": "Claude 3.5 Sonnet",
-                "provider": AnthropicProvider(api_key=self.settings.ANTHROPIC_API_KEY, model="claude-3-5-sonnet-20241022"),
+                "id": "gemini-2.5-flash-lite",
+                "name": "Gemini 2.5 Flash Lite",
+                "provider": GeminiProvider(api_key=self.settings.GEMINI_API_KEY, model="gemini-2.5-flash-lite"),
                 "specialty": "Advanced Architectural Design & Deep Logic",
             },
             {
-                "id": "claude-3-5-haiku-20241022",
-                "name": "Claude 3.5 Haiku",
-                "provider": AnthropicProvider(api_key=self.settings.ANTHROPIC_API_KEY, model="claude-3-5-haiku-20241022"),
-                "specialty": "Rapid Analytical Precision & Fact Checking",
+                "id": "grok-2",
+                "name": "Grok 2",
+                "provider": XAIProvider(api_key=self.settings.XAI_API_KEY, model="grok-2"),
+                "specialty": "Rapid Analytical Precision & Contrarian Fact Checking",
             },
         ]
 
@@ -316,7 +304,7 @@ Strict Synthesis Rules:
                 "id": "debate",
                 "name": "Debate Chat (4-Model Council)",
                 "provider": "multi",
-                "description": "Collaborative debate among all 4 AI models (GPT-4o, GPT-4o Mini, Claude 3.5 Sonnet, Claude 3.5 Haiku) consolidated into a single refined consensus response",
+                "description": "Collaborative debate among all 4 AI models (GPT-4o, GPT-4o Mini, Gemini 2.5 Flash Lite, Grok 2) consolidated into a single refined consensus response",
                 "context_window": 128000,
                 "is_default": False,
                 "capabilities": {
@@ -376,51 +364,6 @@ Strict Synthesis Rules:
                 "supported_features": [
                     "Fast Chat & RAG",
                     "Web Search Grounding",
-                ],
-            },
-            {
-                "id": "claude-3-5-sonnet-20241022",
-                "name": "Claude 3.5 Sonnet",
-                "provider": "anthropic",
-                "description": "Anthropic premier intelligence model for deep reasoning, complex coding, and long context",
-                "context_window": 200000,
-                "is_default": self.settings.DEFAULT_MODEL_PROVIDER == "anthropic",
-                "capabilities": {
-                    "text": True,
-                    "vision": True,
-                    "web_search": True,
-                    "code_interpreter": True,
-                    "rag": True,
-                    "audio_speech": False,
-                    "audio_transcription": False,
-                },
-                "supported_features": [
-                    "Deep Analytical Reasoning",
-                    "Advanced Code Synthesis",
-                    "200K Long-Context RAG",
-                    "Web Search Grounding",
-                ],
-            },
-            {
-                "id": "claude-3-5-haiku-20241022",
-                "name": "Claude 3.5 Haiku",
-                "provider": "anthropic",
-                "description": "Ultra-fast response with high reasoning capability for quick analytical tasks",
-                "context_window": 200000,
-                "is_default": False,
-                "capabilities": {
-                    "text": True,
-                    "vision": True,
-                    "web_search": True,
-                    "code_interpreter": True,
-                    "rag": True,
-                    "audio_speech": False,
-                    "audio_transcription": False,
-                },
-                "supported_features": [
-                    "Ultra-Fast Inference",
-                    "Code & Logic Analysis",
-                    "Document Analysis",
                 ],
             },
             {
@@ -544,17 +487,7 @@ Strict Synthesis Rules:
                 return m.get("capabilities", {})
 
         # Default fallback: infer based on model vendor
-        if "claude" in req_id or "anthropic" in req_id:
-            return {
-                "text": True,
-                "vision": True,
-                "web_search": True,
-                "code_interpreter": True,
-                "rag": True,
-                "audio_speech": False,
-                "audio_transcription": False,
-            }
-        elif "sonar" in req_id or "perplexity" in req_id:
+        if "sonar" in req_id or "perplexity" in req_id:
             return {
                 "text": True,
                 "vision": False,

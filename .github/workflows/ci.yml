@@ -58,7 +58,7 @@ jobs:
         env:
           ENVIRONMENT: test
           OPENAI_API_KEY: mock-openai-key
-          ANTHROPIC_API_KEY: mock-anthropic-key
+          GEMINI_API_KEY: mock-gemini-key
           ASYNC_DATABASE_URL: sqlite+aiosqlite:///:memory:
           DATABASE_URL: sqlite:///:memory:
         run: |

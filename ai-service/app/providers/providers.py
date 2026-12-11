@@ -1,6 +1,6 @@
 """
 Unified LLM Providers Module.
-Consolidates all LLM model providers (OpenAI, Anthropic, Google Gemini, xAI Grok, Perplexity)
+Consolidates all LLM model providers (OpenAI, Google Gemini, xAI Grok, Perplexity)
 into a single cohesive provider architecture with streaming, token tracking, and simulated fallback.
 """
 
@@ -9,7 +9,6 @@ import asyncio
 import logging
 from typing import AsyncIterator, List, Dict, Any, Tuple, Optional
 from openai import AsyncOpenAI
-from anthropic import AsyncAnthropic
 
 logger = logging.getLogger(__name__)
 
@@ -136,126 +135,7 @@ class OpenAIProvider(BaseLLMProvider):
 
 
 # =========================================================================
-# 3. Anthropic Provider (Claude 3.5 Sonnet, Claude 3.5 Haiku)
-# =========================================================================
-class AnthropicProvider(BaseLLMProvider):
-    """Anthropic Claude Provider."""
-    provider_name: str = "anthropic"
-    default_model: str = "claude-3-5-sonnet-20241022"
-
-    def __init__(self, api_key: Optional[str] = None, model: str = "claude-3-5-sonnet-20241022"):
-        super().__init__(api_key=api_key, model=model)
-        self.is_mock = not api_key or api_key.startswith("mock-") or api_key == "your_anthropic_api_key_here"
-        if not self.is_mock:
-            self.client = AsyncAnthropic(api_key=api_key)
-        else:
-            self.client = None
-
-    async def stream_chat(
-        self,
-        messages: List[Dict[str, str]],
-        system_prompt: Optional[str] = None,
-        temperature: float = 0.7,
-        max_tokens: int = 4096,
-    ) -> AsyncIterator[str]:
-        if self.is_mock:
-            prompt_last = messages[-1]["content"] if messages else "Hello"
-            mock_text = f"Simulated Claude ({self.model}) response to: {prompt_last[:60]}... The system is running in live test mode."
-            for word in mock_text.split(" "):
-                yield word + " "
-                await asyncio.sleep(0.04)
-            return
-
-        anthropic_messages = []
-        for msg in messages:
-            role = "assistant" if msg["role"] == "assistant" else "user"
-            anthropic_messages.append({"role": role, "content": msg["content"]})
-
-        kwargs: Dict[str, Any] = {
-            "model": self.model,
-            "messages": anthropic_messages,
-            "max_tokens": max_tokens,
-        }
-        if system_prompt:
-            kwargs["system"] = system_prompt
-        if temperature is not None:
-            kwargs["extra_body"] = {"temperature": temperature}
-
-        try:
-            async with self.client.messages.stream(**kwargs) as stream:
-                async for text in stream.text_stream:
-                    yield text
-        except Exception as e:
-            err_msg = str(e)
-            if "invalid x-api-key" in err_msg or "authentication_error" in err_msg or "401" in err_msg:
-                logger.warning(f"Anthropic API key invalid ({e}). Streaming notice and simulation.")
-                prompt_last = messages[-1]["content"] if messages else "Hello"
-                simulated_text = (
-                    f"> ⚠️ **Anthropic Authentication Notice:** *Your `ANTHROPIC_API_KEY` was rejected by Anthropic (`invalid x-api-key`). "
-                    f"Please update your key in `.env`. Responding in simulated Claude mode:*\n\n"
-                    f"Hello! I am **Claude** ({self.model}). You asked: \"{prompt_last[:120]}\". "
-                    f"Once a valid Anthropic API key is added, live Claude reasoning will stream directly."
-                )
-                for word in simulated_text.split(" "):
-                    yield word + " "
-                    await asyncio.sleep(0.03)
-                return
-            raise
-
-    async def generate_chat(
-        self,
-        messages: List[Dict[str, str]],
-        system_prompt: Optional[str] = None,
-        temperature: float = 0.7,
-        max_tokens: int = 4096,
-    ) -> Tuple[str, Dict[str, int]]:
-        if self.is_mock:
-            prompt_last = messages[-1]["content"] if messages else "Hello"
-            text = f"Simulated Claude ({self.model}) response to: {prompt_last}"
-            return text, {"prompt_tokens": 18, "completion_tokens": 25, "total_tokens": 43}
-
-        anthropic_messages = []
-        for msg in messages:
-            role = "assistant" if msg["role"] == "assistant" else "user"
-            anthropic_messages.append({"role": role, "content": msg["content"]})
-
-        kwargs: Dict[str, Any] = {
-            "model": self.model,
-            "messages": anthropic_messages,
-            "max_tokens": max_tokens,
-        }
-        if system_prompt:
-            kwargs["system"] = system_prompt
-        if temperature is not None:
-            kwargs["temperature"] = temperature
-
-        try:
-            response = await self.client.messages.create(**kwargs)
-            content = ""
-            for block in response.content:
-                if hasattr(block, "text"):
-                    content += block.text
-
-            usage = {
-                "prompt_tokens": response.usage.input_tokens if response.usage else 0,
-                "completion_tokens": response.usage.output_tokens if response.usage else 0,
-                "total_tokens": (response.usage.input_tokens + response.usage.output_tokens) if response.usage else 0,
-            }
-            return content, usage
-        except Exception as e:
-            err_msg = str(e)
-            if "invalid x-api-key" in err_msg or "authentication_error" in err_msg or "401" in err_msg:
-                prompt_last = messages[-1]["content"] if messages else "Hello"
-                sim_text = (
-                    f"> ⚠️ **Anthropic Notice:** *Your `ANTHROPIC_API_KEY` was rejected by Anthropic. "
-                    f"Simulated response to: {prompt_last}*"
-                )
-                return sim_text, {"prompt_tokens": 10, "completion_tokens": 20, "total_tokens": 30}
-            raise
-
-
-# =========================================================================
-# 4. Google Gemini Provider (Gemini 2.5 Flash Lite, Gemini 2.5 Pro)
+# 3. Google Gemini Provider (Gemini 2.5 Flash Lite, Gemini 2.5 Pro)
 # =========================================================================
 class GeminiProvider(BaseLLMProvider):
     """

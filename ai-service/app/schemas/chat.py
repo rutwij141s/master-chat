@@ -21,7 +21,7 @@ class ChatMessageRequest(BaseModel):
 class ChatStreamRequest(BaseModel):
     conversation_id: Optional[uuid.UUID] = Field(default=None, description="UUID of existing conversation, or None to create one")
     message: str = Field(..., min_length=1, description="User input message")
-    model: Optional[str] = Field(default=None, description="Model identifier (e.g., gpt-4o, claude-3-5-sonnet)")
+    model: Optional[str] = Field(default=None, description="Model identifier (e.g., gpt-4o, gemini-2.5-pro)")
     use_rag: bool = Field(default=False, description="Whether to ground response with RAG documents")
     use_web_search: bool = Field(default=False, description="Whether to ground response with real-time web search")
     doc_ids: Optional[List[uuid.UUID]] = Field(default=None, description="Specific document IDs to restrict retrieval to")

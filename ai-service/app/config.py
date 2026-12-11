@@ -41,10 +41,6 @@ class Settings(BaseSettings):
     OPENAI_MODEL: str = "gpt-4o"
     OPENAI_FALLBACK_MODEL: str = "gpt-4o-mini"
 
-    ANTHROPIC_API_KEY: Optional[str] = None
-    ANTHROPIC_MODEL: str = "claude-3-5-sonnet-20241022"
-    ANTHROPIC_FALLBACK_MODEL: str = "claude-3-5-haiku-20241022"
-
     GEMINI_API_KEY: Optional[str] = None
     GEMINI_MODEL: str = "gemini-2.5-flash-lite"
     GEMINI_FALLBACK_MODEL: str = "gemini-2.5-pro"

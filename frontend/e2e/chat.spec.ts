@@ -42,13 +42,13 @@ test.describe("MasterChat Liquid Glass Chat Flow", () => {
     const modelSelector = page.getByRole("button", { name: /GPT-4o/ });
     await modelSelector.click();
 
-    // Select Claude 3.5 Sonnet
-    const claudeOption = page.getByText("Claude 3.5 Sonnet");
-    await expect(claudeOption).toBeVisible();
-    await claudeOption.click();
+    // Select Gemini 2.5 Pro
+    const geminiOption = page.getByText("Gemini 2.5 Pro");
+    await expect(geminiOption).toBeVisible();
+    await geminiOption.click();
 
-    // Check that selected model is now Claude 3.5 Sonnet
-    await expect(page.getByText("Claude 3.5 Sonnet")).toBeVisible();
+    // Check that selected model is now Gemini 2.5 Pro
+    await expect(page.getByText("Gemini 2.5 Pro")).toBeVisible();
   });
 
   test("should send a message and stream assistant response", async ({ page }) => {

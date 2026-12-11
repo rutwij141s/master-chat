@@ -19,7 +19,7 @@ async def test_models_endpoint(async_client: AsyncClient):
     assert len(models) >= 2
     model_ids = [m["id"] for m in models]
     assert "gpt-4o" in model_ids
-    assert "claude-3-5-sonnet-20241022" in model_ids
+    assert "gemini-2.5-flash-lite" in model_ids
 
 
 @pytest.mark.asyncio

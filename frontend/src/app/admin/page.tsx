@@ -439,7 +439,6 @@ export default function AdminDashboardPage() {
           <div className="mt-4 space-y-3">
             {overview && overview.model_breakdown.length > 0 ? (
               overview.model_breakdown.map((m) => {
-                const isAnthropic = m.model.includes("claude");
                 const isDebate = m.model.toLowerCase().includes("debate");
                 const isXai = m.model.toLowerCase().includes("grok");
                 const isGemini = m.model.toLowerCase().includes("gemini");
@@ -450,9 +449,6 @@ export default function AdminDashboardPage() {
                 if (isDebate) {
                   providerBadge = "Council";
                   badgeColor = "bg-brutal-accent text-black";
-                } else if (isAnthropic) {
-                  providerBadge = "Anthropic";
-                  badgeColor = "bg-[#ff9900] text-black";
                 } else if (isXai) {
                   providerBadge = "xAI";
                   badgeColor = "bg-black text-white";

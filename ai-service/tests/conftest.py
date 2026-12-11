@@ -8,7 +8,7 @@ from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, Asyn
 # Ensure environment is configured for test
 os.environ["ENVIRONMENT"] = "test"
 os.environ["OPENAI_API_KEY"] = "mock-openai-key"
-os.environ["ANTHROPIC_API_KEY"] = "mock-anthropic-key"
+os.environ["GEMINI_API_KEY"] = "mock-gemini-key"
 os.environ["ASYNC_DATABASE_URL"] = "sqlite+aiosqlite:///:memory:"
 os.environ["DATABASE_URL"] = "sqlite:///:memory:"
 

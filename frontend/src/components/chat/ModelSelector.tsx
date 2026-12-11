@@ -57,22 +57,6 @@ export const ModelSelector: React.FC<ModelSelectorProps> = ({
       is_default: false,
     },
     {
-      id: "claude-3-5-sonnet-20241022",
-      name: "Claude 3.5 Sonnet",
-      provider: "anthropic",
-      description: "Top-tier reasoning, deep analysis & coding",
-      context_window: 200000,
-      is_default: false,
-    },
-    {
-      id: "claude-3-5-haiku-20241022",
-      name: "Claude 3.5 Haiku",
-      provider: "anthropic",
-      description: "Ultra-fast response with high reasoning capability",
-      context_window: 200000,
-      is_default: false,
-    },
-    {
       id: "gemini-2.5-flash-lite",
       name: "Gemini 2.5 Flash",
       provider: "gemini",
@@ -136,13 +120,6 @@ export const ModelSelector: React.FC<ModelSelectorProps> = ({
         label: "COUNCIL",
         icon: <Users className="w-3 h-3 stroke-[2.5]" />,
         badge: "bg-brutal-accent text-black border border-black font-black",
-      };
-    }
-    if (prov === "anthropic" || id.includes("claude")) {
-      return {
-        label: "ANTHROPIC",
-        icon: <Cpu className="w-3 h-3 stroke-[2.5]" />,
-        badge: "bg-[#FFB800] text-black border border-black font-black",
       };
     }
     if (prov === "gemini" || id.includes("gemini")) {
