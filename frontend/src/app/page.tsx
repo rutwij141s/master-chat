@@ -137,7 +137,7 @@ export default function ChatPage() {
     conversations.find((c) => c.id === activeConversationId) || null;
 
   return (
-    <main className="relative flex h-screen w-screen overflow-hidden bg-background">
+    <main className="relative flex h-[100dvh] w-screen overflow-hidden bg-background">
       {/* Neo-Brutalist Architecture Grid */}
       <div className="brutal-grid-bg" />
 
@@ -177,7 +177,7 @@ export default function ChatPage() {
       />
 
       {/* Main Stage */}
-      <div className="relative z-10 flex-1 flex flex-col h-full overflow-hidden p-2 sm:p-3 pl-0 sm:pl-0">
+      <div className="relative z-10 flex-1 flex flex-col h-full overflow-hidden p-2 sm:p-3 sm:pl-0">
         <ChatContainer
           activeConversation={activeConversation}
           onConversationCreated={handleConversationCreated}
