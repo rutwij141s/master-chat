@@ -3,6 +3,7 @@ package config
 import (
 	"os"
 	"strconv"
+	"strings"
 	"time"
 )
 
@@ -35,9 +36,14 @@ func LoadConfig() *Config {
 		port = getEnv("GATEWAY_PORT", "8080")
 	}
 
+	aiServiceURL := getEnv("AI_SERVICE_URL", "http://localhost:8000")
+	if !strings.HasPrefix(aiServiceURL, "http://") && !strings.HasPrefix(aiServiceURL, "https://") {
+		aiServiceURL = "http://" + aiServiceURL
+	}
+
 	return &Config{
 		Port:                   port,
-		AIServiceURL:           getEnv("AI_SERVICE_URL", "http://localhost:8000"),
+		AIServiceURL:           aiServiceURL,
 		DatabaseURL:            getEnv("DATABASE_URL", "postgresql://masterchat:masterchat_secure_pass@localhost:5432/masterchat_db?sslmode=disable"),
 		RedisURL:               getEnv("REDIS_URL", "redis://localhost:6379/0"),
 		JWTSecret:              getEnv("JWT_SECRET", "super_secret_jwt_encryption_key_change_in_production_32chars!"),

@@ -67,7 +67,7 @@ services:
         fromService:
           type: web
           name: masterchat-ai-service
-          property: url
+          property: hostport
       - key: JWT_SECRET
         sync: false
 
@@ -79,7 +79,4 @@ services:
     dockerContext: ./frontend
     envVars:
       - key: NEXT_PUBLIC_GATEWAY_URL
-        fromService:
-          type: web
-          name: masterchat-gateway
-          property: url
+        sync: false
