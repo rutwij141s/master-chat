@@ -13,6 +13,12 @@ settings = get_settings()
 async_db_url = settings.ASYNC_DATABASE_URL
 sync_db_url = settings.DATABASE_URL
 
+if not os.environ.get("ASYNC_DATABASE_URL") and sync_db_url:
+    if sync_db_url.startswith("postgres://"):
+        async_db_url = sync_db_url.replace("postgres://", "postgresql+asyncpg://", 1)
+    elif sync_db_url.startswith("postgresql://"):
+        async_db_url = sync_db_url.replace("postgresql://", "postgresql+asyncpg://", 1)
+
 # Async engine
 async_engine = create_async_engine(
     async_db_url,
@@ -30,7 +36,9 @@ AsyncSessionLocal = async_sessionmaker(
 )
 
 # Sync engine (useful for Alembic or sync utilities)
-if sync_db_url.startswith("postgresql://"):
+if sync_db_url.startswith("postgres://"):
+    sync_db_url = sync_db_url.replace("postgres://", "postgresql+psycopg2://", 1)
+elif sync_db_url.startswith("postgresql://"):
     sync_db_url = sync_db_url.replace("postgresql://", "postgresql+psycopg2://", 1)
 
 try:

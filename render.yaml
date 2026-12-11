@@ -1,0 +1,85 @@
+databases:
+  - name: masterchat-db
+    plan: free
+    databaseName: masterchat_db
+    user: masterchat
+
+services:
+  - type: redis
+    name: masterchat-redis
+    plan: free
+    ipAllowList: []
+
+  - type: web
+    name: masterchat-ai-service
+    runtime: docker
+    plan: free
+    dockerfilePath: ./infra/docker/Dockerfile.ai-service
+    dockerContext: ./ai-service
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: masterchat-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: masterchat-redis
+          property: connectionString
+      - key: JWT_SECRET
+        sync: false
+      - key: CHROMA_PERSIST_DIR
+        value: /tmp/chroma
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: XAI_API_KEY
+        sync: false
+      - key: PERPLEXITY_API_KEY
+        sync: false
+
+  - type: web
+    name: masterchat-gateway
+    runtime: docker
+    plan: free
+    dockerfilePath: ./infra/docker/Dockerfile.gateway
+    dockerContext: ./gateway-go
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: masterchat-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: redis
+          name: masterchat-redis
+          property: connectionString
+      - key: AI_SERVICE_URL
+        fromService:
+          type: web
+          name: masterchat-ai-service
+          property: url
+      - key: JWT_SECRET
+        sync: false
+
+  - type: web
+    name: masterchat-frontend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./infra/docker/Dockerfile.frontend
+    dockerContext: ./frontend
+    envVars:
+      - key: NEXT_PUBLIC_GATEWAY_URL
+        fromService:
+          type: web
+          name: masterchat-gateway
+          property: url

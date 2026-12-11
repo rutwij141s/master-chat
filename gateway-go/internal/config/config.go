@@ -30,8 +30,13 @@ func LoadConfig() *Config {
 	refreshDays, _ := strconv.Atoi(getEnv("JWT_REFRESH_EXPIRES_IN_DAYS", "7"))
 	rateLimit, _ := strconv.Atoi(getEnv("RATE_LIMIT_PER_MINUTE", "60"))
 
+	port := getEnv("PORT", "")
+	if port == "" {
+		port = getEnv("GATEWAY_PORT", "8080")
+	}
+
 	return &Config{
-		Port:                   getEnv("GATEWAY_PORT", "8080"),
+		Port:                   port,
 		AIServiceURL:           getEnv("AI_SERVICE_URL", "http://localhost:8000"),
 		DatabaseURL:            getEnv("DATABASE_URL", "postgresql://masterchat:masterchat_secure_pass@localhost:5432/masterchat_db?sslmode=disable"),
 		RedisURL:               getEnv("REDIS_URL", "redis://localhost:6379/0"),
