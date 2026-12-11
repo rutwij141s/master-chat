@@ -64,10 +64,7 @@ services:
           name: masterchat-redis
           property: connectionString
       - key: AI_SERVICE_URL
-        fromService:
-          type: web
-          name: masterchat-ai-service
-          property: hostport
+        sync: false
       - key: JWT_SECRET
         sync: false
 
