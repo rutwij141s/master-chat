@@ -15,6 +15,7 @@ export default function ChatPage() {
   const [conversations, setConversations] = useState<Conversation[]>([]);
   const [activeConversationId, setActiveConversationId] = useState<string | null>(null);
   const [isDocumentsOpen, setIsDocumentsOpen] = useState(false);
+  const [documentsVersion, setDocumentsVersion] = useState(0);
   const [isLoadingConversations, setIsLoadingConversations] = useState(true);
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
@@ -183,6 +184,7 @@ export default function ChatPage() {
           onConversationCreated={handleConversationCreated}
           onTitleUpdated={handleTitleUpdated}
           onOpenDocuments={() => setIsDocumentsOpen(true)}
+          documentsVersion={documentsVersion}
           onToggleSidebar={() => {
             if (typeof window !== "undefined" && window.innerWidth < 640) {
               setIsMobileSidebarOpen((prev) => !prev);
@@ -198,6 +200,7 @@ export default function ChatPage() {
       <DocumentManager
         isOpen={isDocumentsOpen}
         onClose={() => setIsDocumentsOpen(false)}
+        onDocumentCountChange={() => setDocumentsVersion((v) => v + 1)}
       />
     </main>
   );

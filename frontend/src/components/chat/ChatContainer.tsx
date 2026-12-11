@@ -16,6 +16,7 @@ interface ChatContainerProps {
   onOpenDocuments: () => void;
   onToggleSidebar?: () => void;
   isSidebarCollapsed?: boolean;
+  documentsVersion?: number;
 }
 
 export const ChatContainer: React.FC<ChatContainerProps> = ({
@@ -25,6 +26,7 @@ export const ChatContainer: React.FC<ChatContainerProps> = ({
   onOpenDocuments,
   onToggleSidebar,
   isSidebarCollapsed = false,
+  documentsVersion = 0,
 }) => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [isStreaming, setIsStreaming] = useState(false);
@@ -64,7 +66,7 @@ export const ChatContainer: React.FC<ChatContainerProps> = ({
 
   useEffect(() => {
     refreshDocuments();
-  }, []);
+  }, [documentsVersion]);
 
   useEffect(() => {
     if (activeConversation) {

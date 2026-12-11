@@ -139,6 +139,7 @@ export const DocumentManager: React.FC<DocumentManagerProps> = ({
             onChange={(e) => {
               if (e.target.files && e.target.files[0]) {
                 handleFileUpload(e.target.files[0]);
+                e.target.value = "";
               }
             }}
             accept=".pdf,.docx,.doc,.txt,.md,.markdown,.csv,.json"

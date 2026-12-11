@@ -112,12 +112,22 @@ export const Sidebar: React.FC<SidebarProps> = ({
           // Mobile drawer slide behavior
           isMobileOpen ? "translate-x-0" : "-translate-x-full sm:translate-x-0",
           // Desktop width handling
-          isCollapsed ? "sm:w-20" : "w-72 sm:w-80"
+          isCollapsed ? "sm:w-24" : "w-72 sm:w-80"
         )}
       >
-        <div className="h-full flex flex-col p-3.5 bg-neu-base border border-white/60 shadow-neu-lg rounded-3xl overflow-hidden">
+        <div
+          className={cn(
+            "h-full flex flex-col bg-neu-base border border-white/60 shadow-neu-lg rounded-3xl overflow-hidden transition-all duration-200",
+            isCollapsed ? "p-2.5 items-center" : "p-3.5"
+          )}
+        >
           {/* Top Header */}
-          <div className="flex items-center justify-between pb-3 border-b border-slate-300/40 select-none">
+          <div
+            className={cn(
+              "w-full flex items-center pb-3 border-b border-slate-300/40 select-none",
+              isCollapsed ? "flex-col gap-2.5 justify-center" : "justify-between"
+            )}
+          >
             {!isCollapsed ? (
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-neu-base border border-white/60 p-1 shadow-neu-sm flex items-center justify-center shrink-0">
@@ -139,7 +149,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             ) : (
               <div
                 onClick={handleToggle}
-                className="w-9 h-9 rounded-xl bg-neu-base border border-white/60 p-1 shadow-neu-sm mx-auto cursor-pointer hover:shadow-neu transition-all flex items-center justify-center shrink-0"
+                className="w-10 h-10 rounded-xl bg-neu-base border border-white/60 p-1.5 shadow-neu-sm cursor-pointer hover:shadow-neu transition-all flex items-center justify-center shrink-0"
                 title="Expand sidebar"
               >
                 <img
@@ -150,11 +160,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
               </div>
             )}
 
-            <div className="flex items-center gap-1.5 ml-auto">
+            <div className={cn("flex items-center gap-1.5", !isCollapsed && "ml-auto")}>
               {/* Close Button on Mobile */}
               <button
                 onClick={onCloseMobile}
-                className="sm:hidden w-7 h-7 flex items-center justify-center rounded-xl bg-neu-base border border-white/60 text-slate-600 hover:text-slate-900 shadow-neu-sm active:shadow-neu-inset-sm transition-all"
+                className="sm:hidden w-8 h-8 flex items-center justify-center rounded-xl bg-neu-base border border-white/60 text-slate-600 hover:text-slate-900 shadow-neu-sm active:shadow-neu-inset-sm transition-all"
                 title="Close drawer"
               >
                 <X className="w-4 h-4 stroke-[2.2]" />
@@ -163,7 +173,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
               {/* Desktop Collapse/Expand Toggle */}
               <button
                 onClick={handleToggle}
-                className="hidden sm:flex w-7 h-7 items-center justify-center rounded-xl bg-neu-base border border-white/60 text-slate-600 hover:text-slate-900 shadow-neu-sm active:shadow-neu-inset-sm transition-all cursor-pointer"
+                className={cn(
+                  "hidden sm:flex items-center justify-center rounded-xl bg-neu-base border border-white/60 text-slate-600 hover:text-slate-900 shadow-neu-sm active:shadow-neu-inset-sm transition-all cursor-pointer",
+                  isCollapsed ? "w-10 h-8" : "w-8 h-8"
+                )}
                 title={isCollapsed ? "Expand sidebar (⌘B)" : "Collapse sidebar (⌘B)"}
               >
                 {isCollapsed ? (
@@ -176,7 +189,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
 
           {/* Action Controls */}
-          <div className="flex flex-col gap-2.5 mt-3.5">
+          <div className={cn("flex flex-col gap-2.5 mt-3.5", isCollapsed ? "w-full items-center" : "w-full")}>
             {/* New Chat Button */}
             <button
               onClick={() => {
@@ -184,8 +197,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 if (onCloseMobile) onCloseMobile();
               }}
               className={cn(
-                "w-full py-2.5 bg-neu-accent hover:opacity-95 text-white font-semibold text-xs rounded-xl shadow-neu-sm hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center cursor-pointer",
-                isCollapsed ? "justify-center px-1" : "justify-between px-3.5"
+                "bg-neu-accent hover:opacity-95 text-white font-semibold text-xs rounded-xl shadow-neu-sm hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center cursor-pointer",
+                isCollapsed ? "w-10 h-10 justify-center p-0" : "w-full py-2.5 justify-between px-3.5"
               )}
               title="New Chat Session (⌘K)"
             >
@@ -249,7 +262,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
 
           {/* Bottom Utility Controls */}
-          <div className="pt-3 border-t border-slate-300/40 flex flex-col gap-2 mt-auto">
+          <div className={cn("pt-3 border-t border-slate-300/40 flex flex-col gap-2 mt-auto w-full", isCollapsed && "items-center")}>
             {/* Documents Manager Button */}
             <button
               onClick={() => {
@@ -257,12 +270,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 if (onCloseMobile) onCloseMobile();
               }}
               className={cn(
-                "w-full flex items-center gap-2 py-2 rounded-xl bg-neu-base border border-white/60 text-slate-700 hover:text-slate-900 font-semibold text-xs shadow-neu-sm hover:shadow-neu active:shadow-neu-inset-sm transition-all cursor-pointer",
-                isCollapsed ? "justify-center px-1" : "px-3"
+                "flex items-center gap-2 rounded-xl bg-neu-base border border-white/60 text-slate-700 hover:text-slate-900 font-semibold text-xs shadow-neu-sm hover:shadow-neu active:shadow-neu-inset-sm transition-all cursor-pointer",
+                isCollapsed ? "w-10 h-10 justify-center p-0" : "w-full py-2 px-3"
               )}
               title="Knowledge Base & RAG Documents"
             >
-              <FolderOpen className="w-3.5 h-3.5 stroke-[2.2]" />
+              <FolderOpen className="w-4 h-4 stroke-[2.2]" />
               {!isCollapsed && <span>Doc Library</span>}
             </button>
 
@@ -274,12 +287,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   if (onCloseMobile) onCloseMobile();
                 }}
                 className={cn(
-                  "w-full flex items-center gap-2 py-2 rounded-xl bg-neu-base border border-white/60 text-neu-accent font-semibold text-xs shadow-neu-sm hover:shadow-neu active:shadow-neu-inset-sm transition-all cursor-pointer",
-                  isCollapsed ? "justify-center px-1" : "px-3"
+                  "flex items-center gap-2 rounded-xl bg-neu-base border border-white/60 text-neu-accent font-semibold text-xs shadow-neu-sm hover:shadow-neu active:shadow-neu-inset-sm transition-all cursor-pointer",
+                  isCollapsed ? "w-10 h-10 justify-center p-0" : "w-full py-2 px-3"
                 )}
                 title="Admin Dashboard (Platform Usage & Costs)"
               >
-                <ShieldCheck className="w-3.5 h-3.5 stroke-[2.2]" />
+                <ShieldCheck className="w-4 h-4 stroke-[2.2]" />
                 {!isCollapsed && <span>Admin Console</span>}
               </button>
             )}
