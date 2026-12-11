@@ -117,36 +117,36 @@ export const ModelSelector: React.FC<ModelSelectorProps> = ({
 
     if (id === "debate" || prov === "multi") {
       return {
-        label: "COUNCIL",
-        icon: <Users className="w-3 h-3 stroke-[2.5]" />,
-        badge: "bg-brutal-accent text-black border border-black font-black",
+        label: "Council",
+        icon: <Users className="w-3 h-3 stroke-[2.2]" />,
+        badge: "bg-neu-accent text-white font-semibold",
       };
     }
     if (prov === "gemini" || id.includes("gemini")) {
       return {
-        label: "GOOGLE",
-        icon: <Compass className="w-3 h-3 stroke-[2.5]" />,
-        badge: "bg-[#00E5FF] text-black border border-black font-black",
+        label: "Google",
+        icon: <Compass className="w-3 h-3 stroke-[2.2]" />,
+        badge: "bg-sky-500/15 text-sky-700 font-semibold",
       };
     }
     if (prov === "xai" || id.includes("grok")) {
       return {
-        label: "XAI",
-        icon: <Zap className="w-3 h-3 stroke-[2.5]" />,
-        badge: "bg-black text-white border border-black font-black",
+        label: "xAI",
+        icon: <Zap className="w-3 h-3 stroke-[2.2]" />,
+        badge: "bg-slate-800 text-white font-semibold",
       };
     }
     if (prov === "perplexity" || id.includes("sonar")) {
       return {
-        label: "PERPLEXITY",
-        icon: <Globe className="w-3 h-3 stroke-[2.5]" />,
-        badge: "bg-[#00FF66] text-black border border-black font-black",
+        label: "Perplexity",
+        icon: <Globe className="w-3 h-3 stroke-[2.2]" />,
+        badge: "bg-emerald-500/15 text-emerald-700 font-semibold",
       };
     }
     return {
-      label: "OPENAI",
-      icon: <Sparkles className="w-3 h-3 stroke-[2.5]" />,
-      badge: "bg-white text-black border border-black font-black",
+      label: "OpenAI",
+      icon: <Sparkles className="w-3 h-3 stroke-[2.2]" />,
+      badge: "bg-indigo-500/15 text-indigo-700 font-semibold",
     };
   };
 
@@ -154,8 +154,8 @@ export const ModelSelector: React.FC<ModelSelectorProps> = ({
 
   const dropdownClasses =
     placement === "bottom"
-      ? "absolute left-0 top-full mt-1.5 z-50 w-80 max-w-[90vw]"
-      : "absolute left-0 bottom-full mb-1.5 z-50 w-80 max-w-[90vw]";
+      ? "absolute left-0 top-full mt-2 z-50 w-80 max-w-[90vw]"
+      : "absolute left-0 bottom-full mb-2 z-50 w-80 max-w-[90vw]";
 
   return (
     <div className={cn("relative inline-block", className)}>
@@ -166,23 +166,23 @@ export const ModelSelector: React.FC<ModelSelectorProps> = ({
         aria-label="Select AI Model"
         aria-expanded={isOpen}
         className={cn(
-          "flex items-center gap-1.5 px-2.5 py-1 transition-all select-none cursor-pointer rounded-none border-2 border-black bg-white shadow-[2px_2px_0px_0px_#000] hover:shadow-[3px_3px_0px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 text-xs font-bold text-black uppercase",
-          isOpen && "bg-[#fffdf0]"
+          "flex items-center gap-2 px-3 py-1.5 transition-all select-none cursor-pointer rounded-xl border border-white/60 bg-neu-base shadow-neu-sm hover:shadow-neu active:shadow-neu-inset-sm text-xs font-semibold text-slate-800",
+          isOpen && "shadow-neu-inset-sm"
         )}
       >
-        <span className="p-0.5 border border-black bg-[#f4f4f0]">
+        <span className="p-1 rounded-lg bg-neu-base shadow-neu-inset-sm text-neu-accent">
           {currentMeta.icon}
         </span>
-        <span className="truncate max-w-[140px] tracking-tight">{current?.name || "Select Model"}</span>
+        <span className="truncate max-w-[140px]">{current?.name || "Select Model"}</span>
         <ChevronDown
           className={cn(
-            "w-3 h-3 stroke-[3] transition-transform duration-150 ml-0.5",
+            "w-3.5 h-3.5 text-slate-500 transition-transform duration-150",
             isOpen && "rotate-180"
           )}
         />
       </button>
 
-      {/* Brutalist Dropdown Menu */}
+      {/* Soft UI Dropdown Menu */}
       {isOpen && (
         <>
           <div
@@ -193,17 +193,17 @@ export const ModelSelector: React.FC<ModelSelectorProps> = ({
           <div
             className={cn(
               dropdownClasses,
-              "bg-white border-3 border-black shadow-brutal-lg p-1.5 rounded-none animate-in fade-in zoom-in-95 duration-100"
+              "bg-neu-base border border-white/70 shadow-neu-xl p-2 rounded-2xl animate-in fade-in zoom-in-95 duration-100"
             )}
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-2 py-1 text-[10px] font-mono font-black uppercase text-black bg-[#f4f4f0] border-b-2 border-black mb-1">
-              <span>// SELECT ENGINE [{models.length}]</span>
-              <span>CTX WINDOW</span>
+            <div className="flex items-center justify-between px-2.5 py-1.5 text-[11px] font-semibold text-slate-500 border-b border-slate-300/40 mb-1.5">
+              <span>Select Engine ({models.length})</span>
+              <span>Context</span>
             </div>
 
             {/* List */}
-            <div className="max-h-72 overflow-y-auto space-y-1 pr-0.5">
+            <div className="max-h-72 overflow-y-auto space-y-1.5 p-0.5">
               {models.map((model) => {
                 const isSelected = model.id === selectedModel;
                 const meta = getProviderMeta(model);
@@ -222,26 +222,26 @@ export const ModelSelector: React.FC<ModelSelectorProps> = ({
                       setIsOpen(false);
                     }}
                     className={cn(
-                      "w-full flex items-start justify-between gap-2 p-2 text-left transition-all border border-black cursor-pointer rounded-none",
+                      "w-full flex items-start justify-between gap-2 p-2.5 text-left transition-all cursor-pointer rounded-xl border",
                       isSelected
-                        ? "bg-brutal-accent text-black font-black shadow-[2px_2px_0px_0px_#000]"
-                        : "bg-white hover:bg-neutral-100 text-black"
+                        ? "bg-neu-base border-white/60 text-slate-900 shadow-neu-inset-sm"
+                        : "bg-transparent border-transparent hover:bg-neu-base hover:border-white/50 hover:shadow-neu-sm text-slate-700"
                     )}
                   >
-                    <div className="flex items-start gap-2 overflow-hidden flex-1">
-                      <div className="p-1 border border-black bg-white shrink-0 mt-0.5">
+                    <div className="flex items-start gap-2.5 overflow-hidden flex-1">
+                      <div className="p-1.5 rounded-lg bg-neu-base shadow-neu-sm text-neu-accent shrink-0 mt-0.5">
                         {meta.icon}
                       </div>
                       <div className="flex flex-col overflow-hidden min-w-0">
                         <div className="flex items-center gap-1.5 flex-wrap">
-                          <span className="text-xs font-black uppercase tracking-tight truncate">
+                          <span className="text-xs font-bold truncate">
                             {model.name}
                           </span>
-                          <span className={cn("text-[9px] font-mono px-1 py-0.2", meta.badge)}>
+                          <span className={cn("text-[9px] px-1.5 py-0.5 rounded-full", meta.badge)}>
                             {meta.label}
                           </span>
                         </div>
-                        <span className="text-[10px] text-black/65 font-medium line-clamp-1 mt-0.5">
+                        <span className="text-[11px] text-slate-500 font-normal line-clamp-1 mt-0.5">
                           {model.description}
                         </span>
                       </div>
@@ -249,12 +249,12 @@ export const ModelSelector: React.FC<ModelSelectorProps> = ({
 
                     <div className="flex flex-col items-end shrink-0 gap-1">
                       {ctxK && (
-                        <span className="text-[9px] font-mono font-bold px-1 border border-black bg-[#f4f4f0] text-black">
+                        <span className="text-[10px] font-semibold px-1.5 py-0.5 rounded-md bg-neu-base shadow-neu-inset-sm text-slate-600">
                           {ctxK}
                         </span>
                       )}
                       {isSelected && (
-                        <Check className="w-3.5 h-3.5 stroke-[3] text-black" />
+                        <Check className="w-3.5 h-3.5 stroke-[2.5] text-neu-accent" />
                       )}
                     </div>
                   </button>

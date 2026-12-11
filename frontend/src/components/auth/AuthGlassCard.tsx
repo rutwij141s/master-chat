@@ -80,7 +80,7 @@ export const AuthGlassCard: React.FC<AuthGlassCardProps> = ({
 
   return (
     <div className="relative z-10 w-full flex items-center justify-center p-2 sm:p-4">
-      {/* Sliding Brutalist Card Container */}
+      {/* Sliding Soft UI / Neumorphic Card Container */}
       <div
         className={`auth-glass-container ${isSignUp ? "panel-active" : ""}`}
         id="authWrapper"
@@ -91,99 +91,99 @@ export const AuthGlassCard: React.FC<AuthGlassCardProps> = ({
         <div className="auth-form-box register-form-box">
           <form
             onSubmit={handleRegisterSubmit}
-            className="w-full h-full flex flex-col items-center justify-center px-6 sm:px-12 py-8 text-center bg-white"
+            className="w-full h-full flex flex-col items-center justify-center px-6 sm:px-12 py-8 text-center bg-neu-base"
           >
             {/* Top Logo Badge */}
-            <div className="mb-2 flex items-center gap-2 border-2 border-black px-2.5 py-1 bg-[#f4f4f0] shadow-[2px_2px_0px_0px_#000]">
+            <div className="mb-2 flex items-center gap-2 rounded-full border border-white/60 px-3 py-1 bg-neu-base shadow-neu-sm">
               <img
                 src="/logo.png"
                 alt="MasterChat Logo"
-                className="w-6 h-6 object-contain"
+                className="w-5 h-5 object-contain"
               />
-              <span className="font-black text-xs uppercase tracking-wider text-black">
-                MASTERCHAT AI
+              <span className="font-bold text-xs tracking-tight text-slate-700">
+                MasterChat AI
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-black mt-2">
-              CREATE ACCOUNT
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-800 mt-2">
+              Create Account
             </h1>
-            <p className="text-xs font-mono font-bold text-black/60 uppercase tracking-widest mt-1 mb-4">
-              [ ENTER PROTOCOL CREDENTIALS ]
+            <p className="text-xs font-medium text-slate-500 mt-1 mb-5">
+              Enter your details to get started
             </p>
 
             {/* Social Authentication */}
-            <div className="flex items-center justify-center gap-2.5 mb-3 w-full max-w-[320px]">
+            <div className="flex items-center justify-center gap-3 mb-4 w-full max-w-[320px]">
               <button
                 type="button"
                 aria-label="Google Sign In"
-                className="flex-1 py-2 border-2 border-black bg-white hover:bg-brutal-accent text-black font-black text-xs uppercase flex items-center justify-center gap-1.5 shadow-[3px_3px_0px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_0px_#000] transition-all"
+                className="flex-1 py-2.5 rounded-xl border border-white/60 bg-neu-base text-slate-700 hover:text-slate-900 font-semibold text-xs flex items-center justify-center gap-2 shadow-neu-sm hover:shadow-neu active:shadow-neu-inset-sm transition-all cursor-pointer"
               >
                 <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
                   <path d="M12.24 10.285V13.8h6.887C18.2 16.16 15.64 18.5 12.24 18.5c-3.59 0-6.5-2.91-6.5-6.5s2.91-6.5 6.5-6.5c1.63 0 3.12.6 4.27 1.59l2.7-2.7C17.58 2.87 15.09 2 12.24 2 6.7 2 2.2 6.5 2.2 12s4.5 10 10.04 10c9.24 0 10.32-8.6 9.6-11.715H12.24z" />
                 </svg>
-                <span>GOOGLE</span>
+                <span>Google</span>
               </button>
               <button
                 type="button"
                 aria-label="GitHub Sign In"
-                className="flex-1 py-2 border-2 border-black bg-white hover:bg-[#00FF66] text-black font-black text-xs uppercase flex items-center justify-center gap-1.5 shadow-[3px_3px_0px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_0px_#000] transition-all"
+                className="flex-1 py-2.5 rounded-xl border border-white/60 bg-neu-base text-slate-700 hover:text-slate-900 font-semibold text-xs flex items-center justify-center gap-2 shadow-neu-sm hover:shadow-neu active:shadow-neu-inset-sm transition-all cursor-pointer"
               >
                 <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
                   <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
                 </svg>
-                <span>GITHUB</span>
+                <span>GitHub</span>
               </button>
             </div>
 
-            <span className="text-[11px] font-mono font-bold uppercase text-black/50 mb-3">
-              --- OR WITH EMAIL SYSTEM ---
+            <span className="text-[11px] font-medium text-slate-400 mb-3">
+              or continue with email
             </span>
 
             {/* Error Message */}
             {registerError && (
-              <div className="w-full max-w-[320px] flex items-center gap-2 p-2 border-2 border-black bg-red-100 text-red-900 text-xs font-bold mb-3 shadow-[2px_2px_0px_0px_#000]">
-                <AlertCircle className="w-4 h-4 shrink-0 text-red-700" />
-                <span className="text-left font-mono">{registerError}</span>
+              <div className="w-full max-w-[320px] flex items-center gap-2 p-2.5 rounded-xl bg-rose-500/10 text-rose-700 text-xs font-medium mb-3 shadow-neu-inset-sm">
+                <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
+                <span className="text-left">{registerError}</span>
               </div>
             )}
 
             {/* Input: Full Name */}
-            <div className="w-full max-w-[320px] relative mb-2.5">
-              <User className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-black pointer-events-none" />
+            <div className="w-full max-w-[320px] relative mb-3">
+              <User className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
               <input
                 type="text"
                 required
                 value={registerName}
                 onChange={(e) => setRegisterName(e.target.value)}
-                placeholder="FULL NAME"
-                className="w-full pl-9 pr-3 py-2 text-xs font-bold border-2 border-black bg-white focus:bg-[#fffdf0] text-black placeholder:text-black/40 shadow-[3px_3px_0px_0px_#000] focus:shadow-[5px_5px_0px_0px_#000] focus:outline-none transition-all rounded-none"
+                placeholder="Full Name"
+                className="w-full pl-10 pr-3 py-2.5 text-xs font-medium border border-white/40 bg-neu-base text-slate-800 placeholder:text-slate-400 shadow-neu-inset-sm focus:outline-none focus:ring-2 focus:ring-neu-accent/30 transition-all rounded-xl"
               />
             </div>
 
             {/* Input: Email */}
-            <div className="w-full max-w-[320px] relative mb-2.5">
-              <Mail className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-black pointer-events-none" />
+            <div className="w-full max-w-[320px] relative mb-3">
+              <Mail className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
               <input
                 type="email"
                 required
                 value={registerEmail}
                 onChange={(e) => setRegisterEmail(e.target.value)}
-                placeholder="EMAIL ADDRESS"
-                className="w-full pl-9 pr-3 py-2 text-xs font-bold border-2 border-black bg-white focus:bg-[#fffdf0] text-black placeholder:text-black/40 shadow-[3px_3px_0px_0px_#000] focus:shadow-[5px_5px_0px_0px_#000] focus:outline-none transition-all rounded-none"
+                placeholder="Email Address"
+                className="w-full pl-10 pr-3 py-2.5 text-xs font-medium border border-white/40 bg-neu-base text-slate-800 placeholder:text-slate-400 shadow-neu-inset-sm focus:outline-none focus:ring-2 focus:ring-neu-accent/30 transition-all rounded-xl"
               />
             </div>
 
             {/* Input: Password */}
             <div className="w-full max-w-[320px] relative mb-4">
-              <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-black pointer-events-none" />
+              <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
               <input
                 type="password"
                 required
                 value={registerPassword}
                 onChange={(e) => setRegisterPassword(e.target.value)}
-                placeholder="PASSWORD (MIN 8 CHARS)"
-                className="w-full pl-9 pr-3 py-2 text-xs font-bold border-2 border-black bg-white focus:bg-[#fffdf0] text-black placeholder:text-black/40 shadow-[3px_3px_0px_0px_#000] focus:shadow-[5px_5px_0px_0px_#000] focus:outline-none transition-all rounded-none"
+                placeholder="Password (min 8 chars)"
+                className="w-full pl-10 pr-3 py-2.5 text-xs font-medium border border-white/40 bg-neu-base text-slate-800 placeholder:text-slate-400 shadow-neu-inset-sm focus:outline-none focus:ring-2 focus:ring-neu-accent/30 transition-all rounded-xl"
               />
             </div>
 
@@ -191,21 +191,21 @@ export const AuthGlassCard: React.FC<AuthGlassCardProps> = ({
             <button
               type="submit"
               disabled={registerLoading}
-              className="w-full max-w-[320px] py-2.5 px-6 font-black text-xs uppercase tracking-wider text-black bg-brutal-accent hover:bg-brutal-accentHover border-2 border-black shadow-[4px_4px_0px_0px_#000] hover:shadow-[6px_6px_0px_0px_#000] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-1 active:translate-y-1 active:shadow-[1px_1px_0px_0px_#000] transition-all disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2 rounded-none cursor-pointer"
+              className="w-full max-w-[320px] py-2.5 px-6 font-semibold text-xs text-white bg-neu-accent hover:opacity-95 shadow-neu-sm hover:-translate-y-0.5 active:translate-y-0 transition-all disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2 rounded-xl cursor-pointer"
             >
-              <span>{registerLoading ? "REGISTERING..." : "CREATE ACCOUNT"}</span>
-              <ArrowRight className="w-4 h-4 stroke-[3]" />
+              <span>{registerLoading ? "Registering..." : "Create Account"}</span>
+              <ArrowRight className="w-4 h-4" />
             </button>
 
             {/* Mobile Switch Link */}
-            <div className="mobile-switch mt-4 text-xs font-bold">
-              <p className="text-black/70">ALREADY HAVE AN ACCOUNT?</p>
+            <div className="mobile-switch mt-5 text-xs font-medium">
+              <p className="text-slate-500">Already have an account?</p>
               <button
                 type="button"
                 onClick={() => switchMode(false)}
-                className="mt-2 px-4 py-1.5 border-2 border-black bg-white text-black font-black uppercase shadow-[2px_2px_0px_0px_#000]"
+                className="mt-2 px-4 py-1.5 rounded-xl border border-white/60 bg-neu-base text-neu-accent font-semibold shadow-neu-sm"
               >
-                SWITCH TO SIGN IN
+                Switch to Sign In
               </button>
             </div>
           </form>
@@ -217,93 +217,93 @@ export const AuthGlassCard: React.FC<AuthGlassCardProps> = ({
         <div className="auth-form-box login-form-box">
           <form
             onSubmit={handleLoginSubmit}
-            className="w-full h-full flex flex-col items-center justify-center px-6 sm:px-12 py-8 text-center bg-white"
+            className="w-full h-full flex flex-col items-center justify-center px-6 sm:px-12 py-8 text-center bg-neu-base"
           >
             {/* Top Logo Badge */}
-            <div className="mb-2 flex items-center gap-2 border-2 border-black px-2.5 py-1 bg-[#f4f4f0] shadow-[2px_2px_0px_0px_#000]">
+            <div className="mb-2 flex items-center gap-2 rounded-full border border-white/60 px-3 py-1 bg-neu-base shadow-neu-sm">
               <img
                 src="/logo.png"
                 alt="MasterChat Logo"
-                className="w-6 h-6 object-contain"
+                className="w-5 h-5 object-contain"
               />
-              <span className="font-black text-xs uppercase tracking-wider text-black">
-                MASTERCHAT AI
+              <span className="font-bold text-xs tracking-tight text-slate-700">
+                MasterChat AI
               </span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-black mt-2">
-              SIGN IN
+            <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-800 mt-2">
+              Sign In
             </h1>
-            <p className="text-xs font-mono font-bold text-black/60 uppercase tracking-widest mt-1 mb-4">
-              [ AUTHENTICATE TERMINAL SESSION ]
+            <p className="text-xs font-medium text-slate-500 mt-1 mb-5">
+              Welcome back to your workspace
             </p>
 
             {/* Social Authentication */}
-            <div className="flex items-center justify-center gap-2.5 mb-3 w-full max-w-[320px]">
+            <div className="flex items-center justify-center gap-3 mb-4 w-full max-w-[320px]">
               <button
                 type="button"
                 aria-label="Google Sign In"
-                className="flex-1 py-2 border-2 border-black bg-white hover:bg-brutal-accent text-black font-black text-xs uppercase flex items-center justify-center gap-1.5 shadow-[3px_3px_0px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_0px_#000] transition-all"
+                className="flex-1 py-2.5 rounded-xl border border-white/60 bg-neu-base text-slate-700 hover:text-slate-900 font-semibold text-xs flex items-center justify-center gap-2 shadow-neu-sm hover:shadow-neu active:shadow-neu-inset-sm transition-all cursor-pointer"
               >
                 <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
                   <path d="M12.24 10.285V13.8h6.887C18.2 16.16 15.64 18.5 12.24 18.5c-3.59 0-6.5-2.91-6.5-6.5s2.91-6.5 6.5-6.5c1.63 0 3.12.6 4.27 1.59l2.7-2.7C17.58 2.87 15.09 2 12.24 2 6.7 2 2.2 6.5 2.2 12s4.5 10 10.04 10c9.24 0 10.32-8.6 9.6-11.715H12.24z" />
                 </svg>
-                <span>GOOGLE</span>
+                <span>Google</span>
               </button>
               <button
                 type="button"
                 aria-label="GitHub Sign In"
-                className="flex-1 py-2 border-2 border-black bg-white hover:bg-[#00FF66] text-black font-black text-xs uppercase flex items-center justify-center gap-1.5 shadow-[3px_3px_0px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_0px_#000] transition-all"
+                className="flex-1 py-2.5 rounded-xl border border-white/60 bg-neu-base text-slate-700 hover:text-slate-900 font-semibold text-xs flex items-center justify-center gap-2 shadow-neu-sm hover:shadow-neu active:shadow-neu-inset-sm transition-all cursor-pointer"
               >
                 <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
                   <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
                 </svg>
-                <span>GITHUB</span>
+                <span>GitHub</span>
               </button>
             </div>
 
-            <span className="text-[11px] font-mono font-bold uppercase text-black/50 mb-3">
-              --- OR WITH CREDENTIALS ---
+            <span className="text-[11px] font-medium text-slate-400 mb-3">
+              or sign in with credentials
             </span>
 
             {/* Error Message */}
             {loginError && (
-              <div className="w-full max-w-[320px] flex items-center gap-2 p-2 border-2 border-black bg-red-100 text-red-900 text-xs font-bold mb-3 shadow-[2px_2px_0px_0px_#000]">
-                <AlertCircle className="w-4 h-4 shrink-0 text-red-700" />
-                <span className="text-left font-mono">{loginError}</span>
+              <div className="w-full max-w-[320px] flex items-center gap-2 p-2.5 rounded-xl bg-rose-500/10 text-rose-700 text-xs font-medium mb-3 shadow-neu-inset-sm">
+                <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
+                <span className="text-left">{loginError}</span>
               </div>
             )}
 
             {/* Input: Email */}
-            <div className="w-full max-w-[320px] relative mb-2.5">
-              <Mail className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-black pointer-events-none" />
+            <div className="w-full max-w-[320px] relative mb-3">
+              <Mail className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
               <input
                 type="email"
                 required
                 value={loginEmail}
                 onChange={(e) => setLoginEmail(e.target.value)}
-                placeholder="EMAIL ADDRESS"
-                className="w-full pl-9 pr-3 py-2 text-xs font-bold border-2 border-black bg-white focus:bg-[#fffdf0] text-black placeholder:text-black/40 shadow-[3px_3px_0px_0px_#000] focus:shadow-[5px_5px_0px_0px_#000] focus:outline-none transition-all rounded-none"
+                placeholder="Email Address"
+                className="w-full pl-10 pr-3 py-2.5 text-xs font-medium border border-white/40 bg-neu-base text-slate-800 placeholder:text-slate-400 shadow-neu-inset-sm focus:outline-none focus:ring-2 focus:ring-neu-accent/30 transition-all rounded-xl"
               />
             </div>
 
             {/* Input: Password */}
-            <div className="w-full max-w-[320px] relative mb-2">
-              <Lock className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-black pointer-events-none" />
+            <div className="w-full max-w-[320px] relative mb-2.5">
+              <Lock className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
               <input
                 type="password"
                 required
                 value={loginPassword}
                 onChange={(e) => setLoginPassword(e.target.value)}
-                placeholder="PASSWORD"
-                className="w-full pl-9 pr-3 py-2 text-xs font-bold border-2 border-black bg-white focus:bg-[#fffdf0] text-black placeholder:text-black/40 shadow-[3px_3px_0px_0px_#000] focus:shadow-[5px_5px_0px_0px_#000] focus:outline-none transition-all rounded-none"
+                placeholder="Password"
+                className="w-full pl-10 pr-3 py-2.5 text-xs font-medium border border-white/40 bg-neu-base text-slate-800 placeholder:text-slate-400 shadow-neu-inset-sm focus:outline-none focus:ring-2 focus:ring-neu-accent/30 transition-all rounded-xl"
               />
             </div>
 
             {/* Demo Hint */}
             <div className="w-full max-w-[320px] text-left my-1">
-              <span className="text-[10px] font-mono font-bold text-black/60 bg-[#f4f4f0] px-1.5 py-0.5 border border-black inline-block">
-                DEMO: demo@masterchat.ai / Password123!
+              <span className="text-[10px] font-medium text-slate-500 bg-neu-base px-2.5 py-1 rounded-full shadow-neu-inset-sm inline-block">
+                Demo: demo@masterchat.ai / Password123!
               </span>
             </div>
 
@@ -311,76 +311,76 @@ export const AuthGlassCard: React.FC<AuthGlassCardProps> = ({
             <button
               type="submit"
               disabled={loginLoading}
-              className="w-full max-w-[320px] mt-2 py-2.5 px-6 font-black text-xs uppercase tracking-wider text-black bg-brutal-accent hover:bg-brutal-accentHover border-2 border-black shadow-[4px_4px_0px_0px_#000] hover:shadow-[6px_6px_0px_0px_#000] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-1 active:translate-y-1 active:shadow-[1px_1px_0px_0px_#000] transition-all disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2 rounded-none cursor-pointer"
+              className="w-full max-w-[320px] mt-3 py-2.5 px-6 font-semibold text-xs text-white bg-neu-accent hover:opacity-95 shadow-neu-sm hover:-translate-y-0.5 active:translate-y-0 transition-all disabled:opacity-50 disabled:pointer-events-none flex items-center justify-center gap-2 rounded-xl cursor-pointer"
             >
-              <span>{loginLoading ? "AUTHENTICATING..." : "SIGN IN"}</span>
-              <ArrowRight className="w-4 h-4 stroke-[3]" />
+              <span>{loginLoading ? "Signing in..." : "Sign In"}</span>
+              <ArrowRight className="w-4 h-4" />
             </button>
 
             {/* Mobile Switch Link */}
-            <div className="mobile-switch mt-4 text-xs font-bold">
-              <p className="text-black/70">NO ACCOUNT REGISTERED?</p>
+            <div className="mobile-switch mt-5 text-xs font-medium">
+              <p className="text-slate-500">Don&apos;t have an account?</p>
               <button
                 type="button"
                 onClick={() => switchMode(true)}
-                className="mt-2 px-4 py-1.5 border-2 border-black bg-white text-black font-black uppercase shadow-[2px_2px_0px_0px_#000]"
+                className="mt-2 px-4 py-1.5 rounded-xl border border-white/60 bg-neu-base text-neu-accent font-semibold shadow-neu-sm"
               >
-                SWITCH TO SIGN UP
+                Switch to Sign Up
               </button>
             </div>
           </form>
         </div>
 
         {/* =========================================================
-            3. SLIDING BRUTALIST OVERLAY PANEL
+            3. SLIDING SOFT UI OVERLAY PANEL
             ========================================================= */}
         <div className="slide-panel-wrapper">
           <div className="slide-panel">
-            {/* Left Content (Displayed when panel is on the left / Sign Up active) */}
+            {/* Left Content */}
             <div className="panel-content panel-content-left">
-              <div className="w-16 h-16 border-3 border-black bg-white p-2.5 shadow-[4px_4px_0px_0px_#000] mb-4">
+              <div className="w-16 h-16 rounded-2xl bg-white/95 p-2.5 shadow-lg mb-4">
                 <img
                   src="/logo.png"
                   alt="MasterChat"
                   className="w-full h-full object-contain"
                 />
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-black mb-2">
-                AUTHENTICATED?
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2">
+                Welcome Back!
               </h2>
-              <p className="text-xs sm:text-sm font-bold text-black/85 leading-relaxed max-w-[280px] mb-6 uppercase">
-                Return to your active terminal session and manage your model streams.
+              <p className="text-xs sm:text-sm font-medium text-white/85 leading-relaxed max-w-[280px] mb-6">
+                Sign in to continue your multi-model AI conversations and RAG workflows.
               </p>
               <button
                 type="button"
                 onClick={() => switchMode(false)}
-                className="px-6 py-2.5 border-3 border-black bg-white text-black font-black text-xs sm:text-sm uppercase tracking-wider shadow-[4px_4px_0px_0px_#000] hover:bg-neutral-100 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_#000] active:translate-x-1 active:translate-y-1 active:shadow-[1px_1px_0px_0px_#000] transition-all rounded-none cursor-pointer"
+                className="px-6 py-2.5 border border-white/60 bg-white/15 backdrop-blur-sm text-white font-semibold text-xs sm:text-sm rounded-xl hover:bg-white/25 transition-all cursor-pointer"
               >
-                SIGN IN NOW
+                Sign In Now
               </button>
             </div>
 
-            {/* Right Content (Displayed when panel is on the right / Sign In active) */}
+            {/* Right Content */}
             <div className="panel-content panel-content-right">
-              <div className="w-16 h-16 border-3 border-black bg-white p-2.5 shadow-[4px_4px_0px_0px_#000] mb-4">
+              <div className="w-16 h-16 rounded-2xl bg-white/95 p-2.5 shadow-lg mb-4">
                 <img
                   src="/logo.png"
                   alt="MasterChat"
                   className="w-full h-full object-contain"
                 />
               </div>
-              <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-black mb-2">
-                NEW OPERATOR?
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2">
+                Hello, Explorer!
               </h2>
-              <p className="text-xs sm:text-sm font-bold text-black/85 leading-relaxed max-w-[280px] mb-6 uppercase">
-                Initialize an account with multi-model debate, document RAG, and deep agent reasoning.
+              <p className="text-xs sm:text-sm font-medium text-white/85 leading-relaxed max-w-[280px] mb-6">
+                Create an account with multi-model debate, document RAG, and intelligent tool agents.
               </p>
               <button
                 type="button"
                 onClick={() => switchMode(true)}
-                className="px-6 py-2.5 border-3 border-black bg-white text-black font-black text-xs sm:text-sm uppercase tracking-wider shadow-[4px_4px_0px_0px_#000] hover:bg-neutral-100 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_0px_#000] active:translate-x-1 active:translate-y-1 active:shadow-[1px_1px_0px_0px_#000] transition-all rounded-none cursor-pointer"
+                className="px-6 py-2.5 border border-white/60 bg-white/15 backdrop-blur-sm text-white font-semibold text-xs sm:text-sm rounded-xl hover:bg-white/25 transition-all cursor-pointer"
               >
-                CREATE ACCOUNT
+                Create Account
               </button>
             </div>
           </div>

@@ -115,12 +115,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
           isCollapsed ? "sm:w-20" : "w-72 sm:w-80"
         )}
       >
-        <div className="h-full flex flex-col p-3 bg-white border-3 border-black shadow-brutal-md rounded-none overflow-hidden">
+        <div className="h-full flex flex-col p-3.5 bg-neu-base border border-white/60 shadow-neu-lg rounded-3xl overflow-hidden">
           {/* Top Header */}
-          <div className="flex items-center justify-between pb-3 border-b-2 border-black select-none">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-300/40 select-none">
             {!isCollapsed ? (
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 border-2 border-black p-0.5 bg-white shadow-[2px_2px_0px_0px_#000] flex items-center justify-center shrink-0">
+                <div className="w-9 h-9 rounded-xl bg-neu-base border border-white/60 p-1 shadow-neu-sm flex items-center justify-center shrink-0">
                   <img
                     src="/logo.png"
                     alt="MasterChat"
@@ -128,18 +128,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   />
                 </div>
                 <div className="flex flex-col">
-                  <span className="font-black text-sm uppercase tracking-wider text-black leading-tight">
-                    MASTERCHAT
+                  <span className="font-bold text-sm tracking-tight text-slate-800 leading-tight">
+                    MasterChat
                   </span>
-                  <span className="text-[9px] font-mono font-bold text-black/60 uppercase leading-none">
-                    BY RUTWIJ SUDKE
+                  <span className="text-[10px] font-medium text-slate-500 leading-none mt-0.5">
+                    by Rutwij Sudke
                   </span>
                 </div>
               </div>
             ) : (
               <div
                 onClick={handleToggle}
-                className="w-8 h-8 border-2 border-black p-0.5 bg-white shadow-[2px_2px_0px_0px_#000] mx-auto cursor-pointer hover:bg-neutral-100 transition-colors flex items-center justify-center shrink-0"
+                className="w-9 h-9 rounded-xl bg-neu-base border border-white/60 p-1 shadow-neu-sm mx-auto cursor-pointer hover:shadow-neu transition-all flex items-center justify-center shrink-0"
                 title="Expand sidebar"
               >
                 <img
@@ -154,29 +154,29 @@ export const Sidebar: React.FC<SidebarProps> = ({
               {/* Close Button on Mobile */}
               <button
                 onClick={onCloseMobile}
-                className="sm:hidden w-7 h-7 flex items-center justify-center border-2 border-black bg-white text-black font-black hover:bg-black hover:text-white transition-colors shadow-[2px_2px_0px_0px_#000] active:translate-x-0.5 active:translate-y-0.5"
+                className="sm:hidden w-7 h-7 flex items-center justify-center rounded-xl bg-neu-base border border-white/60 text-slate-600 hover:text-slate-900 shadow-neu-sm active:shadow-neu-inset-sm transition-all"
                 title="Close drawer"
               >
-                <X className="w-4 h-4 stroke-[3]" />
+                <X className="w-4 h-4 stroke-[2.2]" />
               </button>
 
               {/* Desktop Collapse/Expand Toggle */}
               <button
                 onClick={handleToggle}
-                className="hidden sm:flex w-7 h-7 items-center justify-center border-2 border-black bg-white text-black font-black hover:bg-black hover:text-white transition-colors shadow-[2px_2px_0px_0px_#000] active:translate-x-0.5 active:translate-y-0.5"
+                className="hidden sm:flex w-7 h-7 items-center justify-center rounded-xl bg-neu-base border border-white/60 text-slate-600 hover:text-slate-900 shadow-neu-sm active:shadow-neu-inset-sm transition-all cursor-pointer"
                 title={isCollapsed ? "Expand sidebar (⌘B)" : "Collapse sidebar (⌘B)"}
               >
                 {isCollapsed ? (
-                  <ChevronRight className="w-4 h-4 stroke-[3]" />
+                  <ChevronRight className="w-4 h-4 stroke-[2.2]" />
                 ) : (
-                  <ChevronLeft className="w-4 h-4 stroke-[3]" />
+                  <ChevronLeft className="w-4 h-4 stroke-[2.2]" />
                 )}
               </button>
             </div>
           </div>
 
           {/* Action Controls */}
-          <div className="flex flex-col gap-2 mt-3">
+          <div className="flex flex-col gap-2.5 mt-3.5">
             {/* New Chat Button */}
             <button
               onClick={() => {
@@ -184,17 +184,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 if (onCloseMobile) onCloseMobile();
               }}
               className={cn(
-                "w-full py-2 bg-brutal-accent hover:bg-brutal-accentHover text-black font-black text-xs uppercase tracking-wider border-2 border-black shadow-[3px_3px_0px_0px_#000] hover:shadow-[5px_5px_0px_0px_#000] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_0px_#000] transition-all flex items-center cursor-pointer",
-                isCollapsed ? "justify-center px-1" : "justify-between px-3"
+                "w-full py-2.5 bg-neu-accent hover:opacity-95 text-white font-semibold text-xs rounded-xl shadow-neu-sm hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center cursor-pointer",
+                isCollapsed ? "justify-center px-1" : "justify-between px-3.5"
               )}
               title="New Chat Session (⌘K)"
             >
               <div className="flex items-center gap-2">
-                <Plus className="w-4 h-4 stroke-[3]" />
-                {!isCollapsed && <span>NEW CHAT</span>}
+                <Plus className="w-4 h-4 stroke-[2.5]" />
+                {!isCollapsed && <span>New Chat</span>}
               </div>
               {!isCollapsed && (
-                <span className="text-[10px] px-1.5 py-0.2 border border-black bg-white text-black font-mono font-bold">
+                <span className="text-[10px] px-1.5 py-0.5 rounded-md bg-white/20 text-white font-medium">
                   ⌘K
                 </span>
               )}
@@ -203,31 +203,31 @@ export const Sidebar: React.FC<SidebarProps> = ({
             {/* Search Filter (expanded only) */}
             {!isCollapsed && (
               <div className="relative mt-0.5">
-                <Search className="w-3.5 h-3.5 absolute left-2.5 top-1/2 -translate-y-1/2 text-black/60 pointer-events-none stroke-[2.5]" />
+                <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none" />
                 <input
                   type="text"
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="SEARCH ARCHIVES..."
-                  className="w-full pl-8 pr-3 py-1.5 text-xs font-mono font-bold uppercase border-2 border-black bg-white focus:bg-[#fffdf0] text-black placeholder:text-black/40 shadow-[2px_2px_0px_0px_#000] focus:shadow-[4px_4px_0px_0px_#000] focus:outline-none transition-all rounded-none"
+                  placeholder="Search conversations..."
+                  className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-neu-base border border-white/40 text-slate-700 placeholder:text-slate-400 shadow-neu-inset-sm focus:outline-none focus:ring-2 focus:ring-neu-accent/30 transition-all"
                 />
               </div>
             )}
           </div>
 
           {/* Conversation List */}
-          <div className="flex-1 overflow-y-auto mt-3 space-y-1 pr-0.5">
+          <div className="flex-1 overflow-y-auto mt-3.5 space-y-1.5 pr-0.5">
             {!isCollapsed && (
-              <div className="flex items-center justify-between px-1 py-1 text-[10px] font-mono font-black uppercase text-black/50 border-b border-black/10 mb-1">
-                <span>// RECENT STREAMS</span>
+              <div className="flex items-center justify-between px-1.5 py-1 text-[11px] font-semibold text-slate-400 mb-1">
+                <span>Recent Chats</span>
                 <span>{filteredConversations.length}</span>
               </div>
             )}
 
             {filteredConversations.length === 0 ? (
               !isCollapsed && (
-                <div className="p-4 text-center text-xs font-mono font-bold text-black/40 border-2 border-dashed border-black/30 mt-2">
-                  {search ? "NO ARCHIVES MATCHED" : "NO SESSIONS CREATED"}
+                <div className="p-4 text-center text-xs font-medium text-slate-400 rounded-2xl shadow-neu-inset-sm mt-2">
+                  {search ? "No conversations matched" : "No sessions yet"}
                 </div>
               )
             ) : (
@@ -249,7 +249,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           </div>
 
           {/* Bottom Utility Controls */}
-          <div className="pt-2 border-t-2 border-black flex flex-col gap-1.5 bg-[#f4f4f0] p-1.5 mt-auto border-2">
+          <div className="pt-3 border-t border-slate-300/40 flex flex-col gap-2 mt-auto">
             {/* Documents Manager Button */}
             <button
               onClick={() => {
@@ -257,13 +257,13 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 if (onCloseMobile) onCloseMobile();
               }}
               className={cn(
-                "w-full flex items-center gap-2 py-1.5 border-2 border-black bg-white hover:bg-neutral-100 text-black font-black text-xs uppercase shadow-[2px_2px_0px_0px_#000] hover:shadow-[3px_3px_0px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer",
-                isCollapsed ? "justify-center px-1" : "px-2.5"
+                "w-full flex items-center gap-2 py-2 rounded-xl bg-neu-base border border-white/60 text-slate-700 hover:text-slate-900 font-semibold text-xs shadow-neu-sm hover:shadow-neu active:shadow-neu-inset-sm transition-all cursor-pointer",
+                isCollapsed ? "justify-center px-1" : "px-3"
               )}
               title="Knowledge Base & RAG Documents"
             >
-              <FolderOpen className="w-3.5 h-3.5 stroke-[2.5]" />
-              {!isCollapsed && <span>DOC LIBRARY</span>}
+              <FolderOpen className="w-3.5 h-3.5 stroke-[2.2]" />
+              {!isCollapsed && <span>Doc Library</span>}
             </button>
 
             {/* Admin Dashboard Button (Visible to Administrators) */}
@@ -274,48 +274,48 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   if (onCloseMobile) onCloseMobile();
                 }}
                 className={cn(
-                  "w-full flex items-center gap-2 py-1.5 border-2 border-black bg-brutal-accent hover:bg-brutal-accentHover text-black font-black text-xs uppercase shadow-[2px_2px_0px_0px_#000] hover:shadow-[3px_3px_0px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer",
-                  isCollapsed ? "justify-center px-1" : "px-2.5"
+                  "w-full flex items-center gap-2 py-2 rounded-xl bg-neu-base border border-white/60 text-neu-accent font-semibold text-xs shadow-neu-sm hover:shadow-neu active:shadow-neu-inset-sm transition-all cursor-pointer",
+                  isCollapsed ? "justify-center px-1" : "px-3"
                 )}
                 title="Admin Dashboard (Platform Usage & Costs)"
               >
-                <ShieldCheck className="w-3.5 h-3.5 stroke-[2.5]" />
-                {!isCollapsed && <span>ADMIN CONSOLE</span>}
+                <ShieldCheck className="w-3.5 h-3.5 stroke-[2.2]" />
+                {!isCollapsed && <span>Admin Console</span>}
               </button>
             )}
 
             {/* Usage Metrics Box */}
             {usage && !isCollapsed && (
-              <div className="px-2 py-1 border-2 border-black bg-white text-[10px] font-mono font-bold flex items-center justify-between shadow-[2px_2px_0px_0px_#000]">
-                <span className="flex items-center gap-1">
-                  <Activity className="w-3 h-3 text-black" />
-                  <span>TOKENS:</span>
+              <div className="px-3 py-1.5 rounded-xl bg-neu-base shadow-neu-inset-sm text-[11px] font-medium text-slate-600 flex items-center justify-between">
+                <span className="flex items-center gap-1.5">
+                  <Activity className="w-3 h-3 text-neu-accent" />
+                  <span>Tokens</span>
                 </span>
-                <span className="font-black text-black">
+                <span className="font-semibold text-slate-800">
                   {usage.total_tokens.toLocaleString()} (${usage.total_estimated_cost.toFixed(3)})
                 </span>
               </div>
             )}
 
             {/* User Profile & Theme Row */}
-            <div className={cn("flex items-center justify-between pt-1", isCollapsed && "flex-col gap-1.5")}>
+            <div className={cn("flex items-center justify-between pt-1", isCollapsed && "flex-col gap-2")}>
               <button
                 onClick={() => setIsThemeModalOpen(true)}
-                className="w-7 h-7 flex items-center justify-center border-2 border-black bg-white text-black hover:bg-brutal-accent transition-colors shadow-[2px_2px_0px_0px_#000] cursor-pointer"
-                title="Brutalist Theme Palette (8 Themes)"
+                className="w-8 h-8 flex items-center justify-center rounded-xl bg-neu-base border border-white/60 text-slate-600 hover:text-neu-accent shadow-neu-sm active:shadow-neu-inset-sm transition-all cursor-pointer"
+                title="Soft UI Theme Palette (8 Themes)"
               >
                 <Palette className="w-3.5 h-3.5" />
               </button>
 
               {!isCollapsed && user && (
-                <span className="text-[11px] font-mono font-bold text-black truncate max-w-[130px] border border-black px-1 bg-white">
+                <span className="text-[11px] font-semibold text-slate-600 truncate max-w-[130px] px-2.5 py-1 rounded-full bg-neu-base shadow-neu-inset-sm">
                   {user.email.split("@")[0]}
                 </span>
               )}
 
               <button
                 onClick={onLogout}
-                className="w-7 h-7 flex items-center justify-center border-2 border-black bg-white text-black hover:bg-red-500 hover:text-white transition-colors shadow-[2px_2px_0px_0px_#000] cursor-pointer"
+                className="w-8 h-8 flex items-center justify-center rounded-xl bg-neu-base border border-white/60 text-slate-600 hover:text-rose-600 shadow-neu-sm active:shadow-neu-inset-sm transition-all cursor-pointer"
                 title="Sign out"
               >
                 <LogOut className="w-3.5 h-3.5" />

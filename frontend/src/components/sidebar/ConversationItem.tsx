@@ -34,20 +34,19 @@ export const ConversationItem: React.FC<ConversationItemProps> = ({
     setIsEditing(false);
   };
 
-  // Compact icon button in collapsed sidebar mode
   if (isCollapsed) {
     return (
       <button
         onClick={onSelect}
         className={cn(
-          "w-10 h-10 mx-auto flex items-center justify-center border-2 border-black transition-all cursor-pointer rounded-none relative group",
+          "w-10 h-10 mx-auto flex items-center justify-center transition-all cursor-pointer rounded-xl relative group border border-white/50",
           isActive
-            ? "bg-brutal-accent text-black shadow-[2px_2px_0px_0px_#000000] -translate-x-0.5 -translate-y-0.5"
-            : "bg-white text-black/70 hover:text-black hover:bg-neutral-100 hover:shadow-[2px_2px_0px_0px_#000000]"
+            ? "bg-neu-base text-neu-accent shadow-neu-inset-sm"
+            : "bg-neu-base text-slate-500 hover:text-slate-800 shadow-neu-sm"
         )}
         title={conversation.title || "Untitled Session"}
       >
-        <MessageSquare className="w-4 h-4 stroke-[2.5]" />
+        <MessageSquare className="w-4 h-4 stroke-[2.2]" />
       </button>
     );
   }
@@ -58,17 +57,17 @@ export const ConversationItem: React.FC<ConversationItemProps> = ({
       onMouseLeave={() => setIsHovered(false)}
       onClick={onSelect}
       className={cn(
-        "group relative flex items-center justify-between px-2.5 py-2 cursor-pointer transition-all duration-100 select-none border-2 rounded-none",
+        "group relative flex items-center justify-between px-3 py-2 cursor-pointer transition-all duration-150 select-none rounded-xl border",
         isActive
-          ? "bg-brutal-accent border-black text-black font-black shadow-[3px_3px_0px_0px_#000000] -translate-x-0.5 -translate-y-0.5"
-          : "bg-white border-black/30 hover:border-black text-black/85 hover:text-black hover:shadow-[2px_2px_0px_0px_#000000] hover:-translate-x-0.5"
+          ? "bg-neu-base border-white/60 text-neu-accent font-semibold shadow-neu-inset-sm"
+          : "bg-transparent border-transparent hover:bg-neu-base hover:border-white/50 text-slate-600 hover:text-slate-900 hover:shadow-neu-sm"
       )}
     >
-      <div className="flex items-center gap-2 overflow-hidden flex-1 mr-2">
+      <div className="flex items-center gap-2.5 overflow-hidden flex-1 mr-2">
         <MessageSquare
           className={cn(
-            "w-3.5 h-3.5 flex-shrink-0 stroke-[2.5]",
-            isActive ? "text-black" : "text-black/50 group-hover:text-black"
+            "w-3.5 h-3.5 flex-shrink-0 stroke-[2.2]",
+            isActive ? "text-neu-accent" : "text-slate-400 group-hover:text-slate-600"
           )}
         />
 
@@ -83,11 +82,11 @@ export const ConversationItem: React.FC<ConversationItemProps> = ({
               if (e.key === "Escape") setIsEditing(false);
             }}
             autoFocus
-            className="w-full bg-white px-1.5 py-0.5 text-xs font-mono font-bold focus:outline-none border-2 border-black"
+            className="w-full bg-neu-base px-2 py-0.5 text-xs font-medium text-slate-800 rounded-lg shadow-neu-inset-sm focus:outline-none"
           />
         ) : (
-          <span className="truncate text-xs font-bold tracking-tight">
-            {conversation.title || "UNTITLED SESSION"}
+          <span className="truncate text-xs font-medium">
+            {conversation.title || "Untitled Session"}
           </span>
         )}
       </div>
@@ -98,20 +97,20 @@ export const ConversationItem: React.FC<ConversationItemProps> = ({
           <div className="flex items-center gap-1">
             <button
               onClick={handleSaveRename}
-              className="p-1 border border-black bg-white hover:bg-black hover:text-white transition-colors text-black"
+              className="p-1 rounded-lg bg-neu-base text-emerald-600 shadow-neu-sm hover:scale-105 transition-all"
               title="Save"
             >
-              <Check className="w-3 h-3 stroke-[3]" />
+              <Check className="w-3 h-3 stroke-[2.5]" />
             </button>
             <button
               onClick={(e) => {
                 e.stopPropagation();
                 setIsEditing(false);
               }}
-              className="p-1 border border-black bg-white hover:bg-red-500 hover:text-white transition-colors text-black"
+              className="p-1 rounded-lg bg-neu-base text-rose-600 shadow-neu-sm hover:scale-105 transition-all"
               title="Cancel"
             >
-              <X className="w-3 h-3 stroke-[3]" />
+              <X className="w-3 h-3 stroke-[2.5]" />
             </button>
           </div>
         ) : (
@@ -122,10 +121,10 @@ export const ConversationItem: React.FC<ConversationItemProps> = ({
                   e.stopPropagation();
                   setIsEditing(true);
                 }}
-                className="p-1 border border-black bg-white text-black hover:bg-black hover:text-white shadow-[1px_1px_0px_0px_#000] transition-colors"
+                className="p-1 rounded-lg bg-neu-base text-slate-500 hover:text-slate-900 shadow-neu-sm transition-all"
                 title="Rename chat"
               >
-                <Edit3 className="w-3 h-3 stroke-[2.5]" />
+                <Edit3 className="w-3 h-3 stroke-[2.2]" />
               </button>
               <button
                 onClick={(e) => {
@@ -134,10 +133,10 @@ export const ConversationItem: React.FC<ConversationItemProps> = ({
                     onDelete(conversation.id);
                   }
                 }}
-                className="p-1 border border-black bg-white text-black hover:bg-red-500 hover:text-white shadow-[1px_1px_0px_0px_#000] transition-colors"
+                className="p-1 rounded-lg bg-neu-base text-slate-500 hover:text-rose-600 shadow-neu-sm transition-all"
                 title="Delete chat"
               >
-                <Trash2 className="w-3 h-3 stroke-[2.5]" />
+                <Trash2 className="w-3 h-3 stroke-[2.2]" />
               </button>
             </div>
           )

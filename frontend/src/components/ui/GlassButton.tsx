@@ -21,30 +21,30 @@ export const GlassButton: React.FC<GlassButtonProps> = ({
   ...props
 }) => {
   const baseStyles =
-    "relative inline-flex items-center justify-center font-bold uppercase tracking-wider select-none focus:outline-none disabled:opacity-40 disabled:pointer-events-none rounded-none transition-all duration-100 border-2 border-black";
+    "relative inline-flex items-center justify-center font-semibold tracking-wide select-none focus:outline-none disabled:opacity-45 disabled:pointer-events-none rounded-xl transition-all duration-200 border border-white/50";
 
   const sizeStyles = {
-    sm: "px-2.5 py-1 text-xs gap-1.5 shadow-[2px_2px_0px_0px_#000000]",
-    md: "px-3.5 py-1.5 text-xs sm:text-sm gap-2 shadow-[3px_3px_0px_0px_#000000]",
-    lg: "px-5 py-2.5 text-sm sm:text-base gap-2.5 shadow-[4px_4px_0px_0px_#000000]",
-    icon: "h-9 w-9 p-0 items-center justify-center shadow-[3px_3px_0px_0px_#000000]",
+    sm: "px-3 py-1.5 text-xs gap-1.5 shadow-neu-sm",
+    md: "px-4 py-2 text-xs sm:text-sm gap-2 shadow-neu-sm",
+    lg: "px-6 py-3 text-sm sm:text-base gap-2.5 shadow-neu",
+    icon: "h-9 w-9 p-0 items-center justify-center shadow-neu-sm",
   };
 
   const variantStyles = {
     primary:
-      "bg-brutal-accent text-black font-extrabold hover:bg-brutal-accentHover hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_0px_#000000] active:translate-x-1 active:translate-y-1 active:shadow-[1px_1px_0px_0px_#000000]",
+      "bg-neu-accent text-white font-semibold border-white/30 hover:opacity-95 hover:-translate-y-0.5 active:translate-y-0 shadow-neu-sm",
     glass:
-      "bg-white text-black hover:bg-neutral-100 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_0px_#000000] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_0px_#000000]",
+      "bg-neu-base text-slate-800 hover:-translate-y-0.5 hover:shadow-neu active:shadow-neu-inset-sm active:translate-y-0",
     ghost:
-      "bg-transparent border-transparent hover:border-black hover:bg-black/5 text-black active:translate-x-0.5 active:translate-y-0.5 shadow-none hover:shadow-[2px_2px_0px_0px_#000000]",
+      "bg-transparent border-transparent shadow-none hover:bg-neu-base hover:shadow-neu-sm text-slate-700 active:shadow-neu-inset-sm",
     danger:
-      "bg-red-500 text-white font-extrabold hover:bg-red-600 hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_0px_#000000] active:translate-x-1 active:translate-y-1 active:shadow-[1px_1px_0px_0px_#000000]",
+      "bg-rose-500 text-white font-semibold border-rose-400/40 hover:bg-rose-600 hover:-translate-y-0.5 active:translate-y-0 shadow-neu-sm",
   };
 
   return (
     <motion.button
-      whileTap={{ scale: disabled ? 1 : 0.98 }}
-      transition={{ type: "spring", stiffness: 500, damping: 20 }}
+      whileTap={{ scale: disabled ? 1 : 0.97 }}
+      transition={{ type: "spring", stiffness: 450, damping: 24 }}
       disabled={disabled}
       className={cn(baseStyles, sizeStyles[size], variantStyles[variant], className)}
       {...props}

@@ -4,127 +4,135 @@
 
 @layer base {
   /* =========================================================================
-     8 Neo-Brutalist Light Themes (Sharp Edges, Thick Borders, Hard Drop Shadows)
+     8 Soft UI / Neumorphism Light Themes (Sculpted Dual-Light Shadows)
      ========================================================================= */
 
-  /* 1. Neo-Industrial (Default: Raw chalk concrete, stark black borders, hyper-yellow) */
+  /* 1. Cloud Soft (Default) */
   :root, .light, .theme-opal-crisp {
-    --background: #f4f4f0;
-    --foreground: #000000;
-    --brutal-bg: #f4f4f0;
-    --brutal-surface: #ffffff;
-    --brutal-accent: #FFE600;
-    --brutal-accent-hover: #ffd900;
-    --brutal-border: #000000;
-    --brutal-shadow: 4px 4px 0px 0px #000000;
-    --brutal-shadow-lg: 8px 8px 0px 0px #000000;
-    --grid-color: rgba(0, 0, 0, 0.08);
-    --grid-accent: rgba(255, 230, 0, 0.25);
+    --background: #e8ecf2;
+    --foreground: #1e293b;
+    --neu-base: #e8ecf2;
+    --neu-surface: #e8ecf2;
+    --neu-accent: #6366f1;
+    --neu-accent-hover: #4f46e5;
+    --neu-shadow-dark: #c6ccd6;
+    --neu-shadow-light: #ffffff;
+    --brutal-bg: #e8ecf2;
+    --brutal-surface: #e8ecf2;
+    --brutal-accent: #6366f1;
+    --brutal-accent-hover: #4f46e5;
   }
 
-  /* 2. Vermilion Signal (Architectural off-white, black framing, signal orange) */
+  /* 2. Rose Velvet */
   .theme-rose-quartz {
-    --background: #fff6f3;
-    --foreground: #000000;
-    --brutal-bg: #fff6f3;
-    --brutal-surface: #ffffff;
-    --brutal-accent: #FF4D00;
-    --brutal-accent-hover: #e04400;
-    --brutal-border: #000000;
-    --brutal-shadow: 4px 4px 0px 0px #000000;
-    --brutal-shadow-lg: 8px 8px 0px 0px #000000;
-    --grid-color: rgba(0, 0, 0, 0.08);
-    --grid-accent: rgba(255, 77, 0, 0.2);
+    --background: #f3e8ec;
+    --foreground: #1e293b;
+    --neu-base: #f3e8ec;
+    --neu-surface: #f3e8ec;
+    --neu-accent: #e11d48;
+    --neu-accent-hover: #be123c;
+    --neu-shadow-dark: #d4c3c9;
+    --neu-shadow-light: #ffffff;
+    --brutal-bg: #f3e8ec;
+    --brutal-surface: #f3e8ec;
+    --brutal-accent: #e11d48;
+    --brutal-accent-hover: #be123c;
   }
 
-  /* 3. Cobalt Construct (Clean schematic drafting paper & electric cobalt) */
+  /* 3. Sky Mist */
   .theme-azure-breeze {
-    --background: #f0f4ff;
-    --foreground: #000000;
-    --brutal-bg: #f0f4ff;
-    --brutal-surface: #ffffff;
-    --brutal-accent: #0055FF;
-    --brutal-accent-hover: #0044cc;
-    --brutal-border: #000000;
-    --brutal-shadow: 4px 4px 0px 0px #000000;
-    --brutal-shadow-lg: 8px 8px 0px 0px #000000;
-    --grid-color: rgba(0, 0, 0, 0.08);
-    --grid-accent: rgba(0, 85, 255, 0.2);
+    --background: #e6eef8;
+    --foreground: #1e293b;
+    --neu-base: #e6eef8;
+    --neu-surface: #e6eef8;
+    --neu-accent: #2563eb;
+    --neu-accent-hover: #1d4ed8;
+    --neu-shadow-dark: #c2cedc;
+    --neu-shadow-light: #ffffff;
+    --brutal-bg: #e6eef8;
+    --brutal-surface: #e6eef8;
+    --brutal-accent: #2563eb;
+    --brutal-accent-hover: #1d4ed8;
   }
 
-  /* 4. Acid Cyber (High-contrast industrial grid & razor acid lime) */
+  /* 4. Sage Pebble */
   .theme-mint-sage {
-    --background: #f2fff5;
-    --foreground: #000000;
-    --brutal-bg: #f2fff5;
-    --brutal-surface: #ffffff;
-    --brutal-accent: #00FF66;
-    --brutal-accent-hover: #00e055;
-    --brutal-border: #000000;
-    --brutal-shadow: 4px 4px 0px 0px #000000;
-    --brutal-shadow-lg: 8px 8px 0px 0px #000000;
-    --grid-color: rgba(0, 0, 0, 0.08);
-    --grid-accent: rgba(0, 255, 102, 0.2);
+    --background: #e6f1ec;
+    --foreground: #1e293b;
+    --neu-base: #e6f1ec;
+    --neu-surface: #e6f1ec;
+    --neu-accent: #059669;
+    --neu-accent-hover: #047857;
+    --neu-shadow-dark: #c2d2cb;
+    --neu-shadow-light: #ffffff;
+    --brutal-bg: #e6f1ec;
+    --brutal-surface: #e6f1ec;
+    --brutal-accent: #059669;
+    --brutal-accent-hover: #047857;
   }
 
-  /* 5. Hot Magenta (Stark gallery white & vivid electric magenta punch) */
+  /* 5. Apricot Clay */
   .theme-sunset-peach {
-    --background: #fff0f7;
-    --foreground: #000000;
-    --brutal-bg: #fff0f7;
-    --brutal-surface: #ffffff;
-    --brutal-accent: #FF007A;
-    --brutal-accent-hover: #e6006e;
-    --brutal-border: #000000;
-    --brutal-shadow: 4px 4px 0px 0px #000000;
-    --brutal-shadow-lg: 8px 8px 0px 0px #000000;
-    --grid-color: rgba(0, 0, 0, 0.08);
-    --grid-accent: rgba(255, 0, 122, 0.2);
+    --background: #f4eae4;
+    --foreground: #1e293b;
+    --neu-base: #f4eae4;
+    --neu-surface: #f4eae4;
+    --neu-accent: #ea580c;
+    --neu-accent-hover: #c2410c;
+    --neu-shadow-dark: #d5c6bd;
+    --neu-shadow-light: #ffffff;
+    --brutal-bg: #f4eae4;
+    --brutal-surface: #f4eae4;
+    --brutal-accent: #ea580c;
+    --brutal-accent-hover: #c2410c;
   }
 
-  /* 6. Ultraviolet (Chalk lavender & deep saturated ultraviolet) */
+  /* 6. Lilac Silk */
   .theme-lavender-mist {
-    --background: #f7f2ff;
-    --foreground: #000000;
-    --brutal-bg: #f7f2ff;
-    --brutal-surface: #ffffff;
-    --brutal-accent: #7928CA;
-    --brutal-accent-hover: #661eb0;
-    --brutal-border: #000000;
-    --brutal-shadow: 4px 4px 0px 0px #000000;
-    --brutal-shadow-lg: 8px 8px 0px 0px #000000;
-    --grid-color: rgba(0, 0, 0, 0.08);
-    --grid-accent: rgba(121, 40, 202, 0.2);
+    --background: #ede9f6;
+    --foreground: #1e293b;
+    --neu-base: #ede9f6;
+    --neu-surface: #ede9f6;
+    --neu-accent: #7c3aed;
+    --neu-accent-hover: #6d28d9;
+    --neu-shadow-dark: #cbc4da;
+    --neu-shadow-light: #ffffff;
+    --brutal-bg: #ede9f6;
+    --brutal-surface: #ede9f6;
+    --brutal-accent: #7c3aed;
+    --brutal-accent-hover: #6d28d9;
   }
 
-  /* 7. Blueprint Tech (Technical drafting canvas & radiant electric cyan) */
+  /* 7. Frost Glass */
   .theme-arctic-glacier {
-    --background: #effaff;
-    --foreground: #000000;
-    --brutal-bg: #effaff;
-    --brutal-surface: #ffffff;
-    --brutal-accent: #00E5FF;
-    --brutal-accent-hover: #00cce5;
-    --brutal-border: #000000;
-    --brutal-shadow: 4px 4px 0px 0px #000000;
-    --brutal-shadow-lg: 8px 8px 0px 0px #000000;
-    --grid-color: rgba(0, 0, 0, 0.08);
-    --grid-accent: rgba(0, 229, 255, 0.2);
+    --background: #e5f1f5;
+    --foreground: #1e293b;
+    --neu-base: #e5f1f5;
+    --neu-surface: #e5f1f5;
+    --neu-accent: #0891b2;
+    --neu-accent-hover: #0e7490;
+    --neu-shadow-dark: #c0d1d7;
+    --neu-shadow-light: #ffffff;
+    --brutal-bg: #e5f1f5;
+    --brutal-surface: #e5f1f5;
+    --brutal-accent: #0891b2;
+    --brutal-accent-hover: #0e7490;
   }
 
-  /* 8. Solar Flare (Warm parchment canvas & blazing solar amber) */
+  /* 8. Sandstone Cream */
   .theme-champagne-gold {
-    --background: #fffdf0;
-    --foreground: #000000;
-    --brutal-bg: #fffdf0;
-    --brutal-surface: #ffffff;
-    --brutal-accent: #FFB800;
-    --brutal-accent-hover: #e5a500;
-    --brutal-border: #000000;
-    --brutal-shadow: 4px 4px 0px 0px #000000;
-    --brutal-shadow-lg: 8px 8px 0px 0px #000000;
-    --grid-color: rgba(0, 0, 0, 0.08);
-    --grid-accent: rgba(255, 184, 0, 0.2);
+    --background: #f3eee2;
+    --foreground: #1e293b;
+    --neu-base: #f3eee2;
+    --neu-surface: #f3eee2;
+    --neu-accent: #d97706;
+    --neu-accent-hover: #b45309;
+    --neu-shadow-dark: #d3cbb9;
+    --neu-shadow-light: #ffffff;
+    --brutal-bg: #f3eee2;
+    --brutal-surface: #f3eee2;
+    --brutal-accent: #d97706;
+    --brutal-accent-hover: #b45309;
   }
 
   body {
@@ -134,12 +142,12 @@
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 }
 
 /* =========================================================================
-   Brutalist Grid Pattern Background
+   Soft Ambient Backdrop (Replaces harsh grid with subtle soft gradient)
    ========================================================================= */
 .brutal-grid-bg {
   position: fixed;
@@ -149,250 +157,154 @@
   height: 100vh;
   z-index: 0;
   pointer-events: none;
-  background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, var(--grid-color) 1.5px, transparent 1.5px),
-    linear-gradient(to bottom, var(--grid-color) 1.5px, transparent 1.5px);
-  background-position: 0 0;
-}
-
-/* Diagonal industrial hazard crosshatch */
-.brutal-stripes {
-  background: repeating-linear-gradient(
-    -45deg,
-    #000000,
-    #000000 8px,
-    var(--brutal-accent) 8px,
-    var(--brutal-accent) 16px
-  );
-}
-
-.brutal-stripes-sm {
-  background: repeating-linear-gradient(
-    -45deg,
-    #000000,
-    #000000 4px,
-    var(--brutal-accent) 4px,
-    var(--brutal-accent) 8px
-  );
+  background: radial-gradient(circle at 15% 15%, rgba(255, 255, 255, 0.55) 0%, transparent 45%),
+              radial-gradient(circle at 85% 85%, rgba(255, 255, 255, 0.45) 0%, transparent 45%);
 }
 
 /* =========================================================================
-   Core Brutalist Surfaces & Component Classes
+   Core Soft UI / Neumorphism Surface Classes
    ========================================================================= */
+.neu-surface,
 .brutal-card,
 .liquid-glass {
-  background: var(--brutal-surface, #ffffff);
-  border: 2px solid #000000;
-  box-shadow: 4px 4px 0px 0px #000000;
-  border-radius: 0px !important;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  background: var(--neu-base, #e8ecf2);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 6px 6px 14px var(--neu-shadow-dark), -6px -6px 14px var(--neu-shadow-light);
+  border-radius: 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.brutal-card-lg {
-  background: var(--brutal-surface, #ffffff);
-  border: 3px solid #000000;
-  box-shadow: 6px 6px 0px 0px #000000;
-  border-radius: 0px !important;
-}
-
-.brutal-card-xl {
-  background: var(--brutal-surface, #ffffff);
-  border: 4px solid #000000;
-  box-shadow: 8px 8px 0px 0px #000000;
-  border-radius: 0px !important;
-}
-
-.liquid-glass-subtle {
-  background: #ffffff;
-  border: 2px solid #000000;
-  box-shadow: 2px 2px 0px 0px #000000;
-  border-radius: 0px !important;
-}
-
+.neu-inset,
 .liquid-glass-input {
-  background: #ffffff;
-  border: 2px solid #000000;
-  box-shadow: 3px 3px 0px 0px #000000;
-  border-radius: 0px !important;
+  background: var(--neu-base, #e8ecf2);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: inset 4px 4px 8px var(--neu-shadow-dark), inset -4px -4px 8px var(--neu-shadow-light);
+  border-radius: 14px;
 }
 
-/* Tactile Brutalist Action Buttons */
-.brutal-btn {
+.neu-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid #000000;
-  background: #ffffff;
-  color: #000000;
-  box-shadow: 3px 3px 0px 0px #000000;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  border-radius: 0px !important;
-  transition: all 0.1s ease;
+  background: var(--neu-base, #e8ecf2);
+  color: var(--foreground, #1e293b);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 4px 4px 9px var(--neu-shadow-dark), -4px -4px 9px var(--neu-shadow-light);
+  border-radius: 12px;
+  font-weight: 600;
+  transition: all 0.18s ease;
   user-select: none;
   cursor: pointer;
 }
 
-.brutal-btn:hover {
-  transform: translate(-1px, -1px);
-  box-shadow: 5px 5px 0px 0px #000000;
+.neu-btn:hover {
+  box-shadow: 6px 6px 12px var(--neu-shadow-dark), -6px -6px 12px var(--neu-shadow-light);
+  transform: translateY(-1px);
 }
 
-.brutal-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0px 0px #000000;
+.neu-btn:active {
+  box-shadow: inset 3px 3px 6px var(--neu-shadow-dark), inset -3px -3px 6px var(--neu-shadow-light);
+  transform: translateY(0px);
 }
 
-.brutal-btn-primary {
-  background: var(--brutal-accent, #FFE600);
-  color: #000000;
-  border: 2px solid #000000;
-  box-shadow: 4px 4px 0px 0px #000000;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  border-radius: 0px !important;
-}
-
-.brutal-btn-primary:hover {
-  background: var(--brutal-accent-hover, #ffd900);
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0px 0px #000000;
-}
-
-.brutal-btn-primary:active {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0px 0px #000000;
-}
-
-/* Brutalist Form Inputs */
-.brutal-input {
-  width: 100%;
-  border: 2px solid #000000;
-  background: #ffffff;
-  color: #000000;
-  box-shadow: 3px 3px 0px 0px #000000;
-  border-radius: 0px !important;
-  padding: 0.625rem 0.875rem;
-  font-weight: 600;
-  outline: none;
-  transition: box-shadow 0.1s ease, transform 0.1s ease;
-}
-
-.brutal-input:focus {
-  outline: none;
-  border-color: #000000;
-  box-shadow: 5px 5px 0px 0px #000000;
-  transform: translate(-1px, -1px);
-}
-
-/* Technical Monospace Brutalist Badges */
-.brutal-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  border: 1.5px solid #000000;
-  background: #ffffff;
-  color: #000000;
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  font-size: 10px;
-  font-weight: 800;
-  text-transform: uppercase;
-  padding: 2px 6px;
-  box-shadow: 2px 2px 0px 0px #000000;
-  border-radius: 0px !important;
-  white-space: nowrap;
-}
-
-/* High-Contrast Scrollbars */
+/* =========================================================================
+   Custom Soft Scrollbar
+   ========================================================================= */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
+
 ::-webkit-scrollbar-track {
-  background: #f4f4f0;
-  border-left: 2px solid #000000;
-}
-::-webkit-scrollbar-thumb {
-  background: #000000;
-  border: 1px solid #ffffff;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--brutal-accent, #FFE600);
+  background: transparent;
 }
 
-/* Markdown styling inside brutalist container */
+::-webkit-scrollbar-thumb {
+  background: var(--neu-shadow-dark, #c6ccd6);
+  border-radius: 9999px;
+  border: 2px solid var(--neu-base, #e8ecf2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* =========================================================================
+   Markdown & Prose Overrides for Soft UI
+   ========================================================================= */
 .prose {
-  color: #000000;
+  color: #1e293b;
 }
 
 .prose pre {
-  margin: 1rem 0;
-  border-radius: 0px !important;
-  border: 2px solid #000000;
-  box-shadow: 4px 4px 0px 0px #000000;
-  background: #000000 !important;
-  color: #ffffff !important;
+  background: #1e293b !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 4px 4px 10px var(--neu-shadow-dark), -4px -4px 10px var(--neu-shadow-light);
+  border-radius: 14px !important;
+  padding: 1rem !important;
 }
 
 .prose code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   font-weight: 600;
-  border: 1px solid #000000;
-  background: #f4f4f0;
-  padding: 1px 4px;
-  color: #000000;
-  border-radius: 0px !important;
+  background: rgba(99, 102, 241, 0.08);
+  padding: 2px 6px;
+  color: #334155;
+  border-radius: 6px !important;
+}
+
+.prose pre code {
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
 }
 
 .prose blockquote {
-  border-left: 4px solid #000000 !important;
-  background: #ffffff;
+  border-left: 4px solid var(--neu-accent, #6366f1) !important;
+  background: var(--neu-base, #e8ecf2);
   padding: 0.75rem 1rem;
   margin: 1rem 0;
-  border-radius: 0px !important;
-  box-shadow: 3px 3px 0px 0px #000000;
-  border-top: 1px solid #000000;
-  border-right: 1px solid #000000;
-  border-bottom: 1px solid #000000;
+  border-radius: 12px !important;
+  box-shadow: inset 3px 3px 6px var(--neu-shadow-dark), inset -3px -3px 6px var(--neu-shadow-light);
 }
 
 .prose table {
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   width: 100%;
-  border: 2px solid #000000;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 4px 4px 10px var(--neu-shadow-dark), -4px -4px 10px var(--neu-shadow-light);
   margin: 1rem 0;
 }
 
 .prose th {
-  background: #000000;
-  color: #ffffff;
-  border: 1px solid #000000;
-  padding: 0.5rem 0.75rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  font-size: 11px;
+  background: var(--neu-base, #e8ecf2);
+  color: #0f172a;
+  border-bottom: 1px solid var(--neu-shadow-dark);
+  padding: 0.65rem 0.9rem;
+  font-weight: 700;
+  font-size: 12px;
 }
 
 .prose td {
-  border: 1px solid #000000;
-  padding: 0.5rem 0.75rem;
-  background: #ffffff;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  padding: 0.6rem 0.9rem;
+  background: var(--neu-base, #e8ecf2);
 }
 
 /* KaTeX styling */
 @import "katex/dist/katex.min.css";
 
 /* =========================================================================
-   Neo-Brutalist Split Sliding Auth Container
+   Soft UI / Neumorphic Split Sliding Auth Container
    ========================================================================= */
 .auth-glass-container {
-  background: #ffffff;
-  border: 4px solid #000000;
-  box-shadow: 12px 12px 0px 0px #000000;
-  border-radius: 0px !important;
+  background: var(--neu-base, #e8ecf2);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 14px 14px 28px var(--neu-shadow-dark), -14px -14px 28px var(--neu-shadow-light);
+  border-radius: 28px;
   position: relative;
   overflow: hidden;
   width: 900px;
@@ -406,7 +318,7 @@
   top: 0;
   height: 100%;
   transition: all 0.5s cubic-bezier(0.77, 0, 0.175, 1);
-  background: #ffffff;
+  background: var(--neu-base, #e8ecf2);
 }
 
 .login-form-box {
@@ -430,10 +342,10 @@
   transform: translateX(100%);
   opacity: 1;
   z-index: 5;
-  animation: authBoxShow 0.5s;
+  animation: showForm 0.5s;
 }
 
-@keyframes authBoxShow {
+@keyframes showForm {
   0%, 49.99% {
     opacity: 0;
     z-index: 1;
@@ -452,22 +364,16 @@
   height: 100%;
   overflow: hidden;
   transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
-  z-index: 20;
-  border-left: 3px solid #000000;
+  z-index: 100;
 }
 
 .auth-glass-container.panel-active .slide-panel-wrapper {
   transform: translateX(-100%);
-  border-left: none;
-  border-right: 3px solid #000000;
 }
 
 .slide-panel {
-  background: var(--brutal-accent, #FFE600);
-  background-image: 
-    linear-gradient(to right, rgba(0, 0, 0, 0.12) 1.5px, transparent 1.5px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.12) 1.5px, transparent 1.5px);
-  background-size: 20px 20px;
+  background: linear-gradient(135deg, var(--neu-accent, #6366f1) 0%, var(--neu-accent-hover, #4f46e5) 100%);
+  color: #ffffff;
   position: relative;
   left: -100%;
   height: 100%;
@@ -493,7 +399,6 @@
   width: 50%;
   transform: translateX(0);
   transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
-  color: #000000;
 }
 
 .panel-content-left {
@@ -521,9 +426,8 @@
   .auth-glass-container {
     min-height: auto;
     width: 100%;
-    border-radius: 0px !important;
-    border: 3px solid #000000;
-    box-shadow: 6px 6px 0px 0px #000000;
+    border-radius: 24px;
+    box-shadow: 8px 8px 18px var(--neu-shadow-dark), -8px -8px 18px var(--neu-shadow-light);
   }
 
   .auth-form-box {

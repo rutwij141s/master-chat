@@ -290,28 +290,25 @@ export const ChatContainer: React.FC<ChatContainerProps> = ({
   };
 
   return (
-    <div className="flex-1 flex flex-col h-full overflow-hidden relative bg-white border-3 border-black shadow-brutal-lg rounded-none">
-      {/* Prominent Brutalist Top Navigation Header Bar */}
-      <header className="flex items-center justify-between px-3 sm:px-5 py-2 bg-[#f4f4f0] border-b-3 border-black z-20 select-none">
+    <div className="flex-1 flex flex-col h-full overflow-hidden relative bg-neu-base border border-white/60 shadow-neu-lg rounded-3xl">
+      {/* Soft UI Top Navigation Header Bar */}
+      <header className="flex items-center justify-between px-3 sm:px-5 py-3 bg-neu-base border-b border-slate-300/40 z-20 select-none">
         <div className="flex items-center gap-2 sm:gap-3">
           {/* Sidebar Toggle Button */}
           {onToggleSidebar && (
             <button
               type="button"
               onClick={onToggleSidebar}
-              className="flex items-center justify-center p-1.5 bg-white hover:bg-brutal-accent text-black border-2 border-black shadow-[2px_2px_0px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 cursor-pointer rounded-none transition-colors"
+              className="flex items-center justify-center p-2 bg-neu-base hover:text-neu-accent text-slate-700 border border-white/60 shadow-neu-sm active:shadow-neu-inset-sm cursor-pointer rounded-xl transition-all"
               title={isSidebarCollapsed ? "Expand sidebar (Cmd+B)" : "Collapse sidebar (Cmd+B)"}
               aria-label="Toggle sidebar"
             >
-              <PanelLeft className="w-4 h-4 stroke-[2.5]" />
+              <PanelLeft className="w-4 h-4 stroke-[2.2]" />
             </button>
           )}
 
           {/* Model Selector Section */}
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-mono font-black uppercase text-black hidden sm:inline px-1 bg-black text-white">
-              MODEL
-            </span>
             <ModelSelector
               selectedModel={selectedModel}
               onSelectModel={setSelectedModel}
@@ -320,9 +317,8 @@ export const ChatContainer: React.FC<ChatContainerProps> = ({
           </div>
 
           {/* Active Conversation Title */}
-          <div className="hidden md:flex items-center gap-1.5 pl-3 border-l-2 border-black text-xs font-mono font-bold text-black truncate max-w-[260px]">
-            <span className="text-black/50">//</span>
-            <span className="truncate uppercase">{activeConversation?.title || "NEW SESSION"}</span>
+          <div className="hidden md:flex items-center gap-1.5 pl-3 border-l border-slate-300/60 text-xs font-medium text-slate-500 truncate max-w-[260px]">
+            <span className="truncate">{activeConversation?.title || "New Session"}</span>
           </div>
         </div>
 
@@ -334,42 +330,42 @@ export const ChatContainer: React.FC<ChatContainerProps> = ({
               <button
                 type="button"
                 onClick={() => setShowExportMenu(!showExportMenu)}
-                className="flex items-center gap-1.5 px-2.5 py-1 bg-white hover:bg-brutal-accent text-black font-black text-xs uppercase border-2 border-black shadow-[2px_2px_0px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 transition-all cursor-pointer rounded-none"
+                className="flex items-center gap-1.5 px-3 py-1.5 bg-neu-base hover:text-neu-accent text-slate-700 font-semibold text-xs border border-white/60 shadow-neu-sm active:shadow-neu-inset-sm transition-all cursor-pointer rounded-xl"
                 title="Export conversation transcript"
               >
                 {exportSuccess ? (
-                  <Check className="w-3.5 h-3.5 stroke-[3]" />
+                  <Check className="w-3.5 h-3.5 stroke-[2.5] text-emerald-600" />
                 ) : (
-                  <Download className="w-3.5 h-3.5 stroke-[2.5]" />
+                  <Download className="w-3.5 h-3.5 stroke-[2.2]" />
                 )}
-                <span>{exportSuccess || "EXPORT"}</span>
+                <span>{exportSuccess || "Export"}</span>
               </button>
 
               {showExportMenu && (
-                <div className="absolute right-0 top-full mt-1.5 w-56 p-1.5 bg-white border-3 border-black shadow-brutal-lg z-50 rounded-none">
-                  <div className="px-2 py-1 text-[10px] font-mono font-black uppercase text-black bg-[#f4f4f0] border-b-2 border-black mb-1">
-                    EXPORT ARCHIVE
+                <div className="absolute right-0 top-full mt-2 w-56 p-2 bg-neu-base border border-white/70 shadow-neu-xl z-50 rounded-2xl">
+                  <div className="px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400 border-b border-slate-300/40 mb-1.5">
+                    Export Archive
                   </div>
                   <button
                     type="button"
                     onClick={exportAsMarkdown}
-                    className="w-full text-left px-2 py-1.5 text-xs font-bold hover:bg-brutal-accent flex items-center gap-2 text-black cursor-pointer transition-colors border border-black mb-1"
+                    className="w-full text-left px-2.5 py-2 text-xs font-semibold hover:shadow-neu-sm flex items-center gap-2.5 text-slate-700 hover:text-slate-900 cursor-pointer transition-all rounded-xl mb-1"
                   >
-                    <FileDown className="w-4 h-4 stroke-[2.5] flex-shrink-0" />
+                    <FileDown className="w-4 h-4 text-neu-accent flex-shrink-0" />
                     <div>
-                      <div className="font-black text-xs">MARKDOWN (.MD)</div>
-                      <div className="text-[10px] font-mono text-black/60">Formatted citations & code</div>
+                      <div className="font-bold text-xs">Markdown (.md)</div>
+                      <div className="text-[10px] text-slate-400">Formatted citations & code</div>
                     </div>
                   </button>
                   <button
                     type="button"
                     onClick={exportAsText}
-                    className="w-full text-left px-2 py-1.5 text-xs font-bold hover:bg-brutal-accent flex items-center gap-2 text-black cursor-pointer transition-colors border border-black"
+                    className="w-full text-left px-2.5 py-2 text-xs font-semibold hover:shadow-neu-sm flex items-center gap-2.5 text-slate-700 hover:text-slate-900 cursor-pointer transition-all rounded-xl"
                   >
-                    <FileText className="w-4 h-4 stroke-[2.5] flex-shrink-0" />
+                    <FileText className="w-4 h-4 text-neu-accent flex-shrink-0" />
                     <div>
-                      <div className="font-black text-xs">PLAIN TEXT (.TXT)</div>
-                      <div className="text-[10px] font-mono text-black/60">Raw conversation dump</div>
+                      <div className="font-bold text-xs">Plain Text (.txt)</div>
+                      <div className="text-[10px] text-slate-400">Raw conversation dump</div>
                     </div>
                   </button>
                 </div>
@@ -382,25 +378,25 @@ export const ChatContainer: React.FC<ChatContainerProps> = ({
             <button
               type="button"
               onClick={onOpenDocuments}
-              className="flex items-center gap-1.5 px-2.5 py-1 bg-white hover:bg-brutal-accent text-black border-2 border-black shadow-[2px_2px_0px_0px_#000] active:translate-x-0.5 active:translate-y-0.5 text-xs font-bold uppercase transition-all cursor-pointer rounded-none"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-neu-base text-slate-700 border border-white/60 shadow-neu-sm hover:shadow-neu active:shadow-neu-inset-sm text-xs font-semibold transition-all cursor-pointer rounded-xl"
               title="Click to view Knowledge Base documents"
             >
-              <FileText className="w-3.5 h-3.5 stroke-[2.5]" />
-              <span className="font-black truncate max-w-[120px] sm:max-w-[180px]">
-                {activeDocumentName || `${documentCount} DOCS`}
+              <FileText className="w-3.5 h-3.5 text-neu-accent" />
+              <span className="truncate max-w-[120px] sm:max-w-[180px]">
+                {activeDocumentName || `${documentCount} Docs`}
               </span>
-              <span className="text-[9px] font-mono font-black uppercase px-1 bg-black text-white">
-                RAG ON
+              <span className="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700">
+                RAG On
               </span>
             </button>
           ) : (
             <button
               type="button"
               onClick={onOpenDocuments}
-              className="flex items-center gap-1.5 px-2.5 py-1 bg-white hover:bg-neutral-100 text-black border-2 border-black shadow-[2px_2px_0px_0px_#000] text-xs font-black uppercase transition-all cursor-pointer rounded-none"
+              className="flex items-center gap-1.5 px-3 py-1.5 bg-neu-base text-slate-700 border border-white/60 shadow-neu-sm hover:shadow-neu active:shadow-neu-inset-sm text-xs font-semibold transition-all cursor-pointer rounded-xl"
             >
-              <Database className="w-3.5 h-3.5 stroke-[2.5]" />
-              <span className="hidden sm:inline">KNOWLEDGE BASE</span>
+              <Database className="w-3.5 h-3.5 text-neu-accent" />
+              <span className="hidden sm:inline">Knowledge Base</span>
             </button>
           )}
         </div>
