@@ -133,7 +133,7 @@ async def web_search_node(state: AgentState) -> Dict[str, Any]:
     ).strip()
     query_to_search = clean_query if len(clean_query) > 2 else user_input
 
-    results = await AgentTools.web_search(query_to_search, max_results=5)
+    results = await AgentTools.web_search_structured(query_to_search, max_results=5)
 
     if not results:
         return {
@@ -146,14 +146,9 @@ async def web_search_node(state: AgentState) -> Dict[str, Any]:
     citations = []
 
     for i, res in enumerate(results, start=1):
-        url = res.get("href", "")
-        domain = ""
-        if url:
-            domain_match = re.search(r"https?://(?:www\.)?([^/]+)", url)
-            domain = domain_match.group(1) if domain_match else ""
-
-        title = res.get("title", f"Web Source {i}")
-        body = res.get("body", "")
+        url = res.get("url", "")
+        title = res.get("title") or res.get("domain") or f"Web Source {i}"
+        body = res.get("snippet", "")
 
         formatted_context_parts.append(
             f'<result id="{i}">\n'
@@ -164,13 +159,13 @@ async def web_search_node(state: AgentState) -> Dict[str, Any]:
         )
 
         citations.append({
-            "source_type": "web",
-            "title": title,
-            "url": url,
-            "domain": domain,
-            "snippet": body[:200] if body else "",
-            "document_id": None,
-            "chunk_index": i,
+            "chunk_id": f"web-{i}",
+            "doc_id": "web",
+            "filename": title,
+            "page": None,
+            "text": body[:400] if body else "",
+            "score": None,
+            "url": url or None,
         })
 
     formatted_context_parts.append("</web_search_results>")
